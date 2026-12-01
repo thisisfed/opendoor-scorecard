@@ -537,14 +537,25 @@ def prices(ua=None, log=None):
     sources = [("Yahoo Finance", lambda: _yahoo("query1.finance.yahoo.com")),
                ("Yahoo Finance", lambda: _yahoo("query2.finance.yahoo.com")),
                ("Nasdaq", _nasdaq), ("Stooq", _stooq)]
-    rows, src, errors = None, None, []
+    # One feed can lag a day (Nasdaq's history missed the 27/11/2026 close), so if the first answer is older than
+    # the last weekday, ask the others too and keep the freshest.
+    last_wd = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=21)  # US close is ~21:00 UTC
+    last_wd = last_wd.date()
+    while last_wd.weekday() >= 5:
+        last_wd -= dt.timedelta(days=1)
+    rows, src, errors, tried = None, None, [], set()
     for name, fetch in sources:
+        if name in tried:  # the second Yahoo host is only for when the first one fails
+            continue
         try:
-            rows = fetch()
-            if len(rows) < 30:
-                raise ValueError(f"only {len(rows)} rows")
-            src = name
-            break
+            got = fetch()
+            if len(got) < 30:
+                raise ValueError(f"only {len(got)} rows")
+            tried.add(name)
+            if rows is None or got[-1][0] > rows[-1][0]:
+                rows, src = got, name
+            if rows[-1][0] >= last_wd.isoformat():
+                break
         except Exception as e:
             errors.append(f"{name}: {str(e)[:80]}")
     if log is not None and errors:

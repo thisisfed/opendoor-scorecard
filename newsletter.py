@@ -169,15 +169,19 @@ def _week(d):
     return f"{d.isocalendar()[0]}-W{d.isocalendar()[1]:02d}"
 
 
-def due(today_uk, latest_quarter, log):
-    """Which emails are due. Results: the first run on which a newer quarter is in the score (on a Friday the weekly
-    email carries the results instead, so nobody gets two). Weekly: Fridays. Never twice for the same quarter or week."""
-    d = dt.date.fromisoformat(today_uk)
-    if d.weekday() >= 5:
-        return []
+def due(today_uk, latest_quarter, log, market_date=None):
+    """Which emails are due. Results: the first run on which a newer quarter is in the score (when the weekly email
+    goes out the same run, it carries the results instead, so nobody gets two). Weekly: once Friday's close is in the
+    score. GitHub often starts the evening run hours late, after UK midnight, so this goes by the date of the closing
+    price, not the day the run happens. If Friday's run still only has Thursday's close (a Friday market holiday, or
+    a late price feed), Thursday's close stands in. Never twice for the same quarter or week."""
+    run_day = dt.date.fromisoformat(today_uk)
+    mkt = dt.date.fromisoformat(market_date) if market_date else run_day
     out = []
     new_q = bool(log.get("results")) and latest_quarter > log["results"]
-    if d.weekday() == 4 and log.get("weekly") != _week(d):
+    week = _week(mkt)
+    week_closed = mkt.weekday() == 4 or (mkt.weekday() == 3 and (run_day - mkt).days >= 2)
+    if week_closed and log.get("weekly", "") < week:
         out.append("weekly")
     elif new_q:
         out.append("results")
@@ -220,21 +224,25 @@ def main():
             res, hist = load(a.site)
             log = json.load(open(a.log)) if os.path.exists(a.log) else {}
             today, latest = res["generated"][:10], res["quarters"][-1]["quarter_end"]
+            market = (res.get("price") or {}).get("date")
             log.setdefault("results", latest)  # first run: today's quarter is not news
-            for kind in due(today, latest, log):
+            for kind in due(today, latest, log, market):
                 subject, body = (results if kind == "results" else weekly)(res, hist)
                 api("POST", "/emails", key, {"subject": subject, "body": body, "status": "about_to_send"})
                 if kind == "weekly":
-                    log["weekly"] = _week(dt.date.fromisoformat(today))
+                    log["weekly"] = _week(dt.date.fromisoformat(market or today))
                 print(f"sent {kind}: {subject}")
             log["results"] = max(log["results"], latest)  # the weekly email covers new results on a Friday
             with open(a.log, "w") as fh:
                 json.dump(log, fh, indent=1)
     except urllib.error.HTTPError as e:
-        # a newsletter problem must never stop the scorecard; the warning shows in the Actions log
-        print(f"::warning::Buttondown {e.code}: {e.read().decode()[:300]}")
+        # This runs last, after the page is live, so failing here can't stop the scorecard. It does make the run go
+        # red, so GitHub emails you: a warning alone went unnoticed while Buttondown refused two weekly emails.
+        print(f"::error::Buttondown {e.code}: {e.read().decode()[:300]}")
+        return 1
     except Exception as e:
-        print(f"::warning::newsletter skipped: {e}")
+        print(f"::error::newsletter skipped: {e}")
+        return 1
 
 
 if __name__ == "__main__":

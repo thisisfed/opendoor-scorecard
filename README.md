@@ -32,7 +32,8 @@ The files are already in this repository. Three settings remain, and only the ac
    for the green tick. Your site is now at `https://opendoor.thisisfed.xyz/`. Bookmark it, or
    add it to your phone's home screen.
 
-From then on it runs by itself every weekday at 22:30 UTC: 22:30 UK time in winter, 23:30 in summer.
+From then on it runs by itself every weekday evening after the US close (scheduled 22:07 UTC; GitHub often starts
+scheduled runs a few hours late, so the page may update overnight). A failed Pages publish is retried once.
 
 ## Seeing whether the score changed
 

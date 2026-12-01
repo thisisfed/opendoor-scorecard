@@ -2,7 +2,8 @@ name: Update Opendoor scorecard
 
 on:
   schedule:
-    - cron: "30 22 * * 1-5"   # weekdays 22:30 UTC (22:30 UK in winter, 23:30 in summer), after the US close
+    - cron: "7 22 * * 1-5"    # weekdays 22:07 UTC, after the US close. GitHub often starts scheduled runs hours late;
+                              # an off-the-hour minute avoids the busiest slots. The newsletter copes with late runs.
   workflow_dispatch:           # "Run workflow" button in the Actions tab
     inputs:
       send_newsletter:
@@ -31,15 +32,16 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deploy_first.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Run the scorecard
+        id: score
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -69,19 +71,29 @@ jobs:
           git add site accountable_snapshot.json contracts_quarterly.json short_cache.json estimates_log.json price_cache.json releases_cache.json macro_cache.json dilution_cache.json housing_cache.json $(ls position_log.enc 2>/dev/null) 2>/dev/null || git add -A site *.json
           if ! git diff --cached --quiet; then
             git commit -m "Scorecard update $(date -u +%F)"
-            git pull --rebase
+            # if you pushed while this ran, keep your edits and this run's freshly generated files
+            git pull --rebase -X theirs
             git push
           fi
 
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
+      # GitHub's Pages API fails now and then ("No artifacts named github-pages", 502): wait and try once more
+      - id: deploy_first
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy_first.outcome == 'failure'
+        run: sleep 60
       - id: deployment
+        if: steps.deploy_first.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # After the page is live: email subscribers (does nothing until the BUTTONDOWN_API_KEY secret is set)
+      # Runs even if publishing the page failed (the numbers are already saved), but not if the scorecard itself failed
       - name: Email subscribers
+        if: ${{ !cancelled() && steps.score.outcome == 'success' }}
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           SEND: ${{ github.event_name == 'schedule' || inputs.send_newsletter == true }}
@@ -92,6 +104,6 @@ jobs:
           git add newsletter_log.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Newsletter sent $(date -u +%F)"
-            git pull --rebase
+            git pull --rebase -X theirs
             git push
           fi
