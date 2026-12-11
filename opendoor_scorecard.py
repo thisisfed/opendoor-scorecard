@@ -1150,7 +1150,9 @@ def merge_news(lists, cached, now):
     seen, out = set(), []
     for it in sorted((i for l in lists + [cached] for i in l), key=lambda i: i["published"], reverse=True):
         k = _news_key(it["title"])
-        if it["published"] < cutoff or k in seen:
+        # The filter is applied again here, not only when a feed is read, so a rule added later also clears
+        # out anything already sitting in the cache from before it existed.
+        if it["published"] < cutoff or k in seen or not _about_opendoor(it["title"]):
             continue
         seen.add(k)
         out.append(it)
