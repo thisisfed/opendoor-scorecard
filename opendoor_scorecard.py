@@ -1107,6 +1107,10 @@ def _about_opendoor(title):
     # pieces that only say "OPEN" — kept when the ticker is written as one ($OPEN, NASDAQ:OPEN), never for the
     # ordinary word "open", which is everywhere in market news.
     t = title.lower()
+    # Quote pages ("Opendoor (OPEN) Stock Price Today | Quotes & News") come through the news search too. They are a
+    # price ticker with a headline's shape, not news, and the page already shows the price.
+    if re.search(r"stock price today|quotes? (?:&|and) news|stock quote|price, news & analysis", t):
+        return False
     return "opendoor" in t or "$open" in t or re.search(r"\b(?:nasdaq|ndaq)\s*:\s*open\b", t) is not None
 
 
