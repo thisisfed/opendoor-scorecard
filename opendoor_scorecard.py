@@ -1084,6 +1084,97 @@ def mortgage_rates(log=None):
     raise RuntimeError("; ".join(errors))
 
 
+# ---------------------------------------------------------------- 3e. latest news (RSS, no key needed)
+# Headlines only, shown at the top of the page and kept out of the score: a headline says something happened, not
+# what it is worth, and the score is built from the filings and numbers the headlines are about.
+# Two free feeds with no key, merged. Google News for breadth; Yahoo Finance's ticker feed as a second source, and so
+# that a day when one of them is down still has news. Neither can be read from the page itself (browsers block the
+# cross-site request), so the weekday run collects them and bakes them into the page like every other figure.
+NEWS_FEEDS = [
+    ("Google News", "https://news.google.com/rss/search?q=%22Opendoor%22+when%3A14d&hl=en-US&gl=US&ceid=US%3Aen"),
+    ("Yahoo Finance", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OPEN&region=US&lang=en-US"),
+]
+NEWS_KEEP, NEWS_SHOWN, NEWS_MAX_AGE_DAYS = 10, 5, 14
+
+
+def _news_key(title):
+    """Same story, two feeds: compare on letters and digits only, so punctuation and case differences don't count."""
+    return re.sub(r"[^a-z0-9]+", "", title.lower())[:70]
+
+
+def _about_opendoor(title):
+    # "Opendoor" is distinctive enough to trust on its own. Yahoo's feed is keyed to the ticker, so it also carries
+    # pieces that only say "OPEN" — kept when the ticker is written as one ($OPEN, NASDAQ:OPEN), never for the
+    # ordinary word "open", which is everywhere in market news.
+    t = title.lower()
+    return "opendoor" in t or "$open" in t or re.search(r"\b(?:nasdaq|ndaq)\s*:\s*open\b", t) is not None
+
+
+def parse_news_feed(text, feed):
+    """RSS 2.0 items -> [{title, url, publisher, published (UTC iso), feed}]. Anything malformed is skipped."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    out = []
+    for item in ET.fromstring(text).iter("item"):
+        title = re.sub(r"\s+", " ", item.findtext("title") or "").strip()
+        url = (item.findtext("link") or "").strip()
+        src = item.find("source")
+        publisher = (src.text or "").strip() if src is not None else ""
+        # Google writes the publisher onto the end of every title as well: "Headline - Reuters".
+        if publisher and title.endswith(" - " + publisher):
+            title = title[: -len(publisher) - 3].rstrip()
+        if not publisher and feed != "Google News":
+            publisher = feed
+        try:
+            when = parsedate_to_datetime(item.findtext("pubDate") or "")
+            when = (when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)).astimezone(dt.timezone.utc)
+        except (TypeError, ValueError, IndexError):
+            continue
+        # Only https links ever reach the page: a feed is someone else's text, and a javascript: or http: link in
+        # it would otherwise be rendered as one of ours.
+        if not title or not url.startswith("https://") or not _about_opendoor(title):
+            continue
+        out.append({"title": title, "url": url, "publisher": publisher,
+                    "published": when.isoformat(timespec="minutes"), "feed": feed})
+    return out
+
+
+def merge_news(lists, cached, now):
+    """Newest first, one copy of each story, nothing older than NEWS_MAX_AGE_DAYS, at most NEWS_KEEP.
+    The cached items are merged in too, so a story fetched yesterday doesn't vanish because a feed failed today."""
+    cutoff = (now - dt.timedelta(days=NEWS_MAX_AGE_DAYS)).isoformat(timespec="minutes")
+    seen, out = set(), []
+    for it in sorted((i for l in lists + [cached] for i in l), key=lambda i: i["published"], reverse=True):
+        k = _news_key(it["title"])
+        if it["published"] < cutoff or k in seen:
+            continue
+        seen.add(k)
+        out.append(it)
+    return out[:NEWS_KEEP]
+
+
+def latest_news(cache_path, log, offline=False):
+    cached = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+    old = cached.get("items") or []
+    now = dt.datetime.now(dt.timezone.utc)
+    if offline:
+        return {"fetched": cached.get("fetched"), "items": merge_news([], old, now)}
+    got, ok = [], False
+    for name, url in NEWS_FEEDS:
+        try:
+            items = parse_news_feed(get(url, timeout=20), name)
+            got.append(items)
+            ok = True
+            log.append(f"news: {len(items)} Opendoor headlines from {name}")
+        except Exception as e:
+            log.append(f"news: {name} unavailable ({e})")
+    news = {"fetched": now.isoformat(timespec="minutes") if ok else cached.get("fetched"), "items": merge_news(got, old, now)}
+    if ok:
+        with open(cache_path, "w") as fh:
+            json.dump(news, fh, indent=1)
+    return news
+
+
 # ---------------------------------------------------------------- 4. csv + merge
 def load_kpis(path):
     out = {}
@@ -3796,6 +3887,63 @@ def _sh(anchor, title, desc):
             f'<p class="sh-d">{html.escape(desc)}</p></div></header>')
 
 
+NEWS_CSS = """
+/* Named .news, not .nw: .nw already exists on this page and means white-space:nowrap, so a card called "nw" had its
+   headlines, subtitle and footer all forced onto one line and pushed off the edge of a phone. minmax(0,1fr) stays
+   as a guard, so one long unbroken headline can never widen the column either. */
+.news .bd{padding-top:6px;padding-bottom:6px}
+.news ol{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:0}
+.news time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px}
+.news li a{text-decoration:none;font-weight:500;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.news li a:hover{text-decoration:underline;text-underline-offset:3px}
+.news .src{grid-column:2;color:var(--muted);font-size:14px}
+.news details .bd{border-top:1px solid var(--line)}
+@media (max-width:600px){.news li{grid-template-columns:minmax(0,1fr)}.news .src{grid-column:1}}
+"""
+
+
+def _news_when(iso):
+    """A feed's UTC time -> the London date, day first, like every other date on the page."""
+    try:
+        from zoneinfo import ZoneInfo
+        t = dt.datetime.fromisoformat(iso).astimezone(ZoneInfo("Europe/London"))
+        return t.date().isoformat(), t.isoformat(timespec="minutes")
+    except Exception:
+        return iso[:10], iso
+
+
+def _news_card(res):
+    """The latest headlines, at the top of the page. Hidden entirely when there is nothing recent, rather than
+    showing an empty box or two-week-old stories under the word "latest"."""
+    news = res.get("news") or {}
+    items = news.get("items") or []
+    if not items:
+        return ""
+    e = html.escape
+
+    def row(it):
+        day, stamp = _news_when(it["published"])
+        src = f'<span class="src">{e(it["publisher"])}</span>' if it.get("publisher") else ""
+        return (f'<li><time datetime="{e(stamp)}">{e(_d(day))}</time>'
+                f'<a href="{e(it["url"])}" target="_blank" rel="noopener noreferrer">{e(it["title"])}</a>{src}</li>')
+
+    top, rest = items[:NEWS_SHOWN], items[NEWS_SHOWN:]
+    more = (_more("More headlines", '<div class="bd"><ol>' + "".join(row(i) for i in rest) + "</ol></div>",
+                  f"{len(rest)} more from the past two weeks") if rest else "")
+    feeds = " and ".join(sorted({i["feed"] for i in items}))
+    when = ""
+    if news.get("fetched"):
+        day, _ = _news_when(news["fetched"])
+        when = f" Collected {e(_d(day))}."
+    return ('<div class="card news" id="news"><div class="hd"><div><h2>Latest news</h2><p class="sub">Headlines about '
+            'Opendoor from the past two weeks, newest first</p></div></div>'
+            f'<div class="bd"><ol>{"".join(row(i) for i in top)}</ol></div>{more}'
+            f'<div class="ft">From {e(feeds)}, gathered on each weekday run. Links go to the publishers. Headlines are '
+            f'shown for context only and play no part in the score.{when}</div></div>')
+
+
 def write_html(res, path):
     s, px, ex = res["score"], res["price"], res["extra"]
     acc = res.get("accountable") or {}
@@ -3939,7 +4087,7 @@ def write_html(res, path):
 <script>(function(){{var d=document.documentElement,t=null;try{{t=localStorage.getItem("theme")}}catch(e){{}}d.setAttribute("data-theme",t==="dark"||t==="light"?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{CSS}:root{{{_glow(s["overall"])}}}</style></head><body>
+<style>{CSS}{NEWS_CSS}:root{{{_glow(s["overall"])}}}</style></head><body>
 <div class="bar"><div class="in">
 <nav class="desk" aria-label="Sections">{"".join(f'<a href="#{a}">{t}</a>' for a, t, _ in SECTIONS)}</nav>
 <a class="brand" href="./">Opendoor Scorecard<small>Independent and not affiliated with Opendoor</small></a>
@@ -3964,6 +4112,7 @@ def write_html(res, path):
 {_how_to_read()[1]}
 </section>
 
+{_news_card(res)}
 {_dashboard(res, ospark, kpi_html)}
 {_q3_card(res)}
 
@@ -4690,6 +4839,7 @@ def main():
     ap.add_argument("--contracts-cache", default=os.path.join(HERE, "contracts_quarterly.json"))
     ap.add_argument("--short-cache", default=os.path.join(HERE, "short_cache.json"))
     ap.add_argument("--estimates-log", default=os.path.join(HERE, "estimates_log.json"))
+    ap.add_argument("--news-cache", default=os.path.join(HERE, "news_cache.json"))
     ap.add_argument("--ua", default=os.environ.get("SEC_UA", "OPEN scorecard research contact@example.com"))
     ap.add_argument("--shares", type=float, help="shares you hold")
     ap.add_argument("--avg-cost", type=float, help="your average cost per share, USD")
@@ -4764,6 +4914,7 @@ def main():
                 log.append(f"price feed unavailable ({e}); using last good price from {cached['date']}")
             else:
                 log.append(f"price feed unavailable ({e}); using snapshot")
+    news = latest_news(a.news_cache, log, offline=a.offline)
     if acc_raw is None and os.path.exists(a.snapshot):
         acc_raw = accountable_from_snapshot(a.snapshot)
     acc = accountable_metrics(acc_raw) if acc_raw else None
@@ -4797,7 +4948,7 @@ def main():
         now = dt.datetime.now()
     res = {"generated": now.isoformat(timespec="minutes"), "ticker": TICKER, "price": px, "method": METHOD,
            "extra": extra, "metrics": m, "score": score(m, extra), "quarters": q, "accountable": acc, "log": log,
-           "contracts_all": (acc_raw or {}).get("contracts"), "short_interest": short}
+           "contracts_all": (acc_raw or {}).get("contracts"), "short_interest": short, "news": news}
     if a.shares and a.avg_cost:
         val, cost = a.shares * px["price"], a.shares * a.avg_cost
         res["position"] = {"shares": a.shares, "avg_cost": a.avg_cost, "value": val, "pnl": val - cost,

@@ -124,6 +124,9 @@ why there is one list rather than a daily/weekly choice; its $9 Basic plan would
 - **Fallbacks:** if a data site blocks GitHub's servers on a given day, the run uses the last saved copy
   (Opendoor's tracker) or a backup price feed, and the log says so. Yahoo sometimes rate-limits cloud servers;
   Stooq is the backup.
+- **Latest news:** the card at the top collects Opendoor headlines from Google News and Yahoo Finance on each
+  weekday run (no key needed), keeps the ten newest from the past two weeks in `news_cache.json`, and hides itself
+  if there are none. Headlines never feed the score. Only headlines that name Opendoor (or `$OPEN`) are kept.
 - **The schedule stays on:** GitHub pauses schedules on repositories with no activity for 60 days. Every run
   commits the updated history, which counts as activity.
 - **Run it on demand** at any time from **Actions → Update Opendoor scorecard → Run workflow**.
