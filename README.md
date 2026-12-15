@@ -123,7 +123,7 @@ why there is one list rather than a daily/weekly choice; its $9 Basic plan would
 - **The page is public.** Anyone with the link can see it. It contains only public market data, not your position.
 - **Fallbacks:** if a data site blocks GitHub's servers on a given day, the run uses the last saved copy
   (Opendoor's tracker) or a backup price feed, and the log says so. Yahoo sometimes rate-limits cloud servers;
-  Stooq is the backup.
+  Nasdaq and Stooq are the backups, and if `POSITION_FINNHUB_KEY` is set, Finnhub's latest close is the last resort.
 - **Latest news:** the card at the top collects Opendoor headlines from Google News and Yahoo Finance on each
   weekday run (no key needed), keeps the ten newest from the past two weeks in `news_cache.json`, and hides itself
   if there are none. Headlines never feed the score. Only headlines that name Opendoor (or `$OPEN`) are kept.

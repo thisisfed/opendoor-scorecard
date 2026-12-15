@@ -585,15 +585,70 @@ def _price_missed(px, now=None):
     return (src.startswith("last good price") or src == "price snapshot") and px["date"] < _last_close_due(now)
 
 
-def prices(log=None, waits=(0, 20, 60)):
-    """Daily closes, trying every source again after a pause if none of them answers."""
-    for n, wait in enumerate(waits):
+def _finnhub_close(key, last=None, now=None):
+    """(date, close) of the latest finished session from Finnhub's free quote. last: the newest close already known."""
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    req = urllib.request.Request(f"https://finnhub.io/api/v1/quote?symbol={TICKER}",
+                                 headers={"User-Agent": BROWSER_UA, "X-Finnhub-Token": key})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        j = json.loads(resp.read().decode("utf-8"))
+    if not j.get("c") or not j.get("t"):
+        raise ValueError("empty quote")
+    now = (now or dt.datetime.now(dt.timezone.utc)).astimezone(ny)
+    traded = dt.datetime.fromtimestamp(j["t"], ny).date()
+    if traded != now.date() or now.hour >= 16:
+        return traded.isoformat(), float(j["c"])
+    # the market is open, so the quote is still moving: take the close before it
+    if not j.get("pc"):
+        raise ValueError("no previous close")
+    if last and abs(last[1] - j["pc"]) < 0.00005:
+        return last
+    d = traded - dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d.isoformat(), float(j["pc"])
+
+
+def prices(log=None, waits=(0, 20, 60), history=None, key=None):
+    """Daily closes. Every source is tried again after a pause if none answers; if they all fail, or only have an
+    older close, Finnhub's latest close is added to the closes saved by the last good run."""
+    rows = src = None
+    for wait in waits:
         time.sleep(wait)
         try:
-            return _prices_once(log)
+            rows, src = _prices_once(log)
+            break
         except RuntimeError:
-            if n == len(waits) - 1:
-                raise
+            pass
+    if rows is None and history and os.path.exists(history):
+        rows = [tuple(x) for x in json.load(open(history))]
+    if key:  # asked on every run, so the log shows whether the backup works before it is needed
+        try:
+            day, close = _finnhub_close(key, rows[-1] if rows else None)
+            if log is not None:
+                log.append(f"backup price check (Finnhub): {close} on {day}")
+            if rows and day > rows[-1][0]:
+                if not 0.5 < close / rows[-1][1] < 2:  # the older closes would not be adjusted for a share split
+                    raise ValueError(f"{close} is too far from the last close, possible share split")
+                rows, src = rows + [(day, close)], "Finnhub"
+            elif rows and src is None and day == rows[-1][0]:
+                src = "Finnhub"
+        except Exception as e:
+            if log is not None:  # never log the request itself: the log is public and the key is not
+                why = f"HTTP {e.code}" if hasattr(e, "code") else str(e) if type(e) is ValueError and key not in str(e) else type(e).__name__
+                log.append(f"backup price failed (Finnhub): {why}")
+    if src is None:
+        raise RuntimeError("all price sources failed")
+    if history:
+        with open(history, "w") as fh:
+            json.dump(rows[-300:], fh)
+    closes = [c for _, c in rows]
+    last_date, price = rows[-1]
+    yr = closes[-253:]
+    return {"date": last_date, "price": price, "high_52w": max(yr), "low_52w": min(yr),
+            "return_1y": price / yr[0] - 1 if len(closes) >= 253 else None,
+            "ma200": sum(closes[-200:]) / 200 if len(closes) >= 200 else None, "source": src}
 
 
 def _prices_once(log=None):
@@ -623,12 +678,7 @@ def _prices_once(log=None):
         log.append("price sources that failed: " + "; ".join(errors))
     if rows is None:
         raise RuntimeError("all price sources failed")
-    closes = [c for _, c in rows]
-    last_date, price = rows[-1]
-    yr = closes[-253:]
-    return {"date": last_date, "price": price, "high_52w": max(yr), "low_52w": min(yr),
-            "return_1y": price / yr[0] - 1 if len(closes) >= 253 else None,
-            "ma200": sum(closes[-200:]) / 200 if len(closes) >= 200 else None, "source": src}
+    return rows, src
 
 
 # ---------------------------------------------------------------- 3b. earnings releases (8-K exhibit 99.1)
@@ -4905,6 +4955,7 @@ def main():
     ap.add_argument("--snapshot", default=os.path.join(HERE, "accountable_snapshot.json"))
     ap.add_argument("--edgar-cache", default=os.path.join(HERE, "edgar_cache.json"))
     ap.add_argument("--price-cache", default=os.path.join(HERE, "price_cache.json"))
+    ap.add_argument("--price-history", default=os.path.join(HERE, "price_history.json"))
     ap.add_argument("--releases-cache", default=os.path.join(HERE, "releases_cache.json"))
     ap.add_argument("--macro-cache", default=os.path.join(HERE, "macro_cache.json"))
     ap.add_argument("--dilution-cache", default=os.path.join(HERE, "dilution_cache.json"))
@@ -4983,7 +5034,7 @@ def main():
         except Exception as e:
             log.append(f"accountable.opendoor.com unavailable ({e}); using snapshot")
         try:
-            px = prices(log=log)
+            px = prices(log=log, history=a.price_history, key=os.environ.get("FINNHUB_KEY", "").strip())
             with open(a.price_cache, "w") as fh:
                 json.dump(px, fh)
         except Exception as e:
