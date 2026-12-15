@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-15T16:01",
+  "generated": "2026-12-15T17:44",
   "ticker": "OPEN",
   "price": {
-    "date": "2026-12-11",
-    "price": 1.015,
+    "date": "2026-12-14",
+    "price": 0.9215,
     "high_52w": 7.29,
-    "low_52w": 1.015,
-    "return_1y": -0.855,
-    "ma200": 3.630775,
-    "source": "last good price (Nasdaq)"
+    "low_52w": 0.9215,
+    "return_1y": -0.8692907801418439,
+    "ma200": 3.6082825,
+    "source": "Nasdaq"
   },
   "method": "2",
   "extra": {
@@ -58,7 +58,7 @@
       "per_share": {
         "shares_m": 929.213532,
         "diluted_m": 986.580844,
-        "price": 1.015,
+        "price": 0.9215,
         "as_of": "2026-09-30",
         "rows": [
           {
@@ -102,10 +102,10 @@
         "2024": 5153.0,
         "2025": 4371.0
       },
-      "market_cap_musd": 943.1517349799999,
+      "market_cap_musd": 856.270269738,
       "ttm_revenue_musd": 3361.0,
-      "price": 1.015,
-      "price_date": "2026-12-11"
+      "price": 0.9215,
+      "price_date": "2026-12-14"
     },
     "next_results": {
       "date": "2026-11-05",
@@ -312,7 +312,7 @@
           ],
           [
             "pb",
-            2.0344084015962034
+            1.8470023074590163
           ]
         ],
         "note": "Homes are marked 5% lower against the debt on them and against book value, and asking prices fall 5 points. Margins are left as reported: how much reaches them depends on how fast Opendoor reprices, which this page can't know."
@@ -322,7 +322,7 @@
         "changes": [
           [
             "contracts_vs_proj",
-            -0.5920390536988358
+            -0.5864277544796035
           ],
           [
             "contracts_qoq",
@@ -345,7 +345,7 @@
       ],
       "items": 13
     },
-    "market_cap_musd": 943.1517349799999,
+    "market_cap_musd": 856.270269738,
     "ttm_revenue_musd": 3361.0,
     "shares_m": 929.213532,
     "pro_forma": {
@@ -378,7 +378,7 @@
     "dilution": {
       "quarter": "2026-09-30",
       "source": "10-Q",
-      "price": 1.015,
+      "price": 0.9215,
       "shares_m": 929.213532,
       "potential_m": 398.249,
       "live_m": 57.367312,
@@ -428,11 +428,11 @@
       ],
       "curve": [
         [
-          1.0,
+          0.92,
           0.06173749092582091
         ],
         [
-          1.01,
+          1.0,
           0.06173749092582091
         ],
         [
@@ -1188,7 +1188,7 @@
       "home_debt_ltv": "Cushion 7.9% if home prices fall",
       "contrib_trend": "Q2 2026 5.8%, Q3 2026 3.3%",
       "days_inventory": "About 1.8 turns a year; inventory grew 39% in the quarter, which lengthens this",
-      "coe_q4_yoy": "Q4 to 25/11/2026: 1,777 homes vs 1,239 a year earlier",
+      "coe_q4_yoy": "Q4 to 02/12/2026: 1,957 homes vs 1,336 a year earlier",
       "fallout": "2,713 of 9,358 contracts (2,310 open at the start + 7,048 signed); Q2 2026 25%"
     },
     "latest_quarter": "2026-09-30",
@@ -1196,157 +1196,186 @@
       "contrib_margin": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "contrib_trend": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "gross_margin": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "aged_inventory": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "days_inventory": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "adj_ebitda_m": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "ani_margin": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "sbc_pct": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "home_debt_ltv": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "fallout": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "net_margin_2q": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "rev_nowcast_yoy": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "cash_vs_notes": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "runway_q": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "share_yoy": {
         "text": "Q3 2026",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "dilution_live": {
         "text": "Q3 2026, adjusted for later deals",
         "date": "2026-09-30",
-        "old": false
+        "old": false,
+        "flag": "over a quarter old"
       },
       "coe_q4_yoy": {
-        "text": "Tracker 28/11/2026",
-        "date": "2026-11-28",
-        "old": true
+        "text": "Tracker 05/12/2026",
+        "date": "2026-12-05",
+        "old": false,
+        "flag": "out of date"
       },
       "contracts_qoq": {
-        "text": "Tracker 28/11/2026",
-        "date": "2026-11-28",
-        "old": true
+        "text": "Tracker 05/12/2026",
+        "date": "2026-12-05",
+        "old": false,
+        "flag": "out of date"
       },
       "coe_vs_guide": {
-        "text": "Tracker 28/11/2026",
-        "date": "2026-11-28",
-        "old": true
+        "text": "Tracker 05/12/2026",
+        "date": "2026-12-05",
+        "old": false,
+        "flag": "out of date"
       },
       "contracts_vs_proj": {
-        "text": "Tracker 28/11/2026",
-        "date": "2026-11-28",
-        "old": true
+        "text": "Tracker 05/12/2026",
+        "date": "2026-12-05",
+        "old": false,
+        "flag": "out of date"
       },
       "clearance": {
-        "text": "Tracker 28/11/2026",
-        "date": "2026-11-28",
-        "old": true
+        "text": "Tracker 05/12/2026",
+        "date": "2026-12-05",
+        "old": false,
+        "flag": "out of date"
       },
       "ret_1y": {
-        "text": "Close 11/12/2026",
-        "date": "2026-12-11",
-        "old": false
+        "text": "Close 14/12/2026",
+        "date": "2026-12-14",
+        "old": false,
+        "flag": "out of date"
       },
       "range_pos": {
-        "text": "Close 11/12/2026",
-        "date": "2026-12-11",
-        "old": false
+        "text": "Close 14/12/2026",
+        "date": "2026-12-14",
+        "old": false,
+        "flag": "out of date"
       },
       "vs_ma200": {
-        "text": "Close 11/12/2026",
-        "date": "2026-12-11",
-        "old": false
+        "text": "Close 14/12/2026",
+        "date": "2026-12-14",
+        "old": false,
+        "flag": "out of date"
       },
       "ps": {
-        "text": "Price 11/12/2026, sales to Q3 2026",
+        "text": "Price 14/12/2026, sales to Q3 2026",
         "date": "2026-09-30",
         "old": false
       },
       "pb": {
-        "text": "Price 11/12/2026, book at Q3 2026",
+        "text": "Price 14/12/2026, book at Q3 2026",
         "date": "2026-09-30",
         "old": false
       },
       "mortgage_rate": {
         "text": "Week of 10/12/2026",
         "date": "2026-12-10",
-        "old": false
+        "old": false,
+        "flag": "out of date"
       },
       "mortgage_13w": {
         "text": "Week of 10/12/2026",
         "date": "2026-12-10",
-        "old": false
+        "old": false,
+        "flag": "out of date"
       },
       "dom_yoy": {
         "text": "Nov 2026",
         "date": "2026-11-01",
-        "old": false
+        "old": false,
+        "flag": "out of date"
       },
       "cuts_yoy": {
         "text": "Nov 2026",
         "date": "2026-11-01",
-        "old": false
+        "old": false,
+        "flag": "out of date"
       },
       "list_price_yoy": {
         "text": "Nov 2026",
         "date": "2026-11-01",
-        "old": false
+        "old": false,
+        "flag": "out of date"
       }
     },
     "nowcast": null,
@@ -1636,7 +1665,7 @@
   },
   "metrics": {
     "rev_nowcast_yoy": 0.11693989071038247,
-    "coe_q4_yoy": 0.43422114608555296,
+    "coe_q4_yoy": 0.46482035928143706,
     "contracts_qoq": 0.004847447961220386,
     "contrib_margin": 0.033,
     "contrib_trend": -0.025,
@@ -1647,19 +1676,19 @@
     "adj_ebitda_m": -0.030332681017612523,
     "ani_margin": -0.06457925636007827,
     "coe_vs_guide": -0.07021131561008864,
-    "contracts_vs_proj": -0.49004881712354487,
-    "clearance": 1.17,
+    "contracts_vs_proj": -0.4830346930995044,
+    "clearance": 1.225,
     "cash_vs_notes": 1.3037249283667622,
     "home_debt_ltv": 0.9205607476635514,
     "runway_q": 13.787878787878787,
     "share_yoy": -0.02928397718316955,
     "sbc_pct": 0.10567514677103718,
     "dilution_live": 0.06173749092582091,
-    "ps": 0.2806164043379946,
-    "pb": 1.593161714493243,
-    "ret_1y": -0.855,
+    "ps": 0.25476651881523354,
+    "pb": 1.4464024826655406,
+    "ret_1y": -0.8692907801418439,
     "range_pos": 0.0,
-    "vs_ma200": -0.720445359461823,
+    "vs_ma200": -0.7446153398465891,
     "mortgage_rate": 0.0723,
     "mortgage_13w": 0.00470000000000001,
     "dom_yoy": 0.0653,
@@ -1668,7 +1697,7 @@
     "fallout": 0.2899123744389827
   },
   "score": {
-    "overall": 4.38,
+    "overall": 4.45,
     "grade": "D",
     "verdict": "Weak: speculative; size the position accordingly.",
     "pillars": [
@@ -1676,7 +1705,7 @@
         "name": "Growth",
         "weight": 15,
         "question": "Is the business getting bigger right now?",
-        "score": 7.2,
+        "score": 7.3,
         "metrics": [
           {
             "key": "rev_nowcast_yoy",
@@ -1692,24 +1721,26 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
             "key": "coe_q4_yoy",
             "label": "Quarter-to-date homes sold YoY",
-            "value": 0.43422114608555296,
-            "score": 9.1,
+            "value": 0.46482035928143706,
+            "score": 9.5,
             "fmt": "pct",
             "bad": -0.2,
             "good": 0.5,
             "asof": null,
             "lag": 0,
-            "note": "Q4 to 25/11/2026: 1,777 homes vs 1,239 a year earlier",
+            "note": "Q4 to 02/12/2026: 1,957 homes vs 1,336 a year earlier",
             "fresh": {
-              "text": "Tracker 28/11/2026",
-              "date": "2026-11-28",
-              "old": true
+              "text": "Tracker 05/12/2026",
+              "date": "2026-12-05",
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
@@ -1724,13 +1755,14 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Tracker 28/11/2026",
-              "date": "2026-11-28",
-              "old": true
+              "text": "Tracker 05/12/2026",
+              "date": "2026-12-05",
+              "old": false,
+              "flag": "out of date"
             }
           }
         ],
-        "contribution": 1.08
+        "contribution": 1.1
       },
       {
         "name": "Unit economics",
@@ -1752,7 +1784,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -1769,7 +1802,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -1786,7 +1820,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -1803,7 +1838,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -1820,7 +1856,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           }
         ],
@@ -1846,7 +1883,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -1863,7 +1901,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -1880,7 +1919,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           }
         ],
@@ -1890,7 +1930,7 @@
         "name": "Execution",
         "weight": 15,
         "question": "Is management hitting its own targets?",
-        "score": 3.3,
+        "score": 3.6,
         "metrics": [
           {
             "key": "coe_vs_guide",
@@ -1904,15 +1944,16 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Tracker 28/11/2026",
-              "date": "2026-11-28",
-              "old": true
+              "text": "Tracker 05/12/2026",
+              "date": "2026-12-05",
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
             "key": "contracts_vs_proj",
             "label": "Contracts, last 4 wks vs projection midpoint",
-            "value": -0.49004881712354487,
+            "value": -0.4830346930995044,
             "score": 0.0,
             "fmt": "pct",
             "bad": -0.4,
@@ -1921,16 +1962,17 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Tracker 28/11/2026",
-              "date": "2026-11-28",
-              "old": true
+              "text": "Tracker 05/12/2026",
+              "date": "2026-12-05",
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
             "key": "clearance",
             "label": "Relative clearance vs MLS, 4-wk avg",
-            "value": 1.17,
-            "score": 6.7,
+            "value": 1.225,
+            "score": 8.1,
             "fmt": "x",
             "bad": 0.9,
             "good": 1.3,
@@ -1938,9 +1980,10 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Tracker 28/11/2026",
-              "date": "2026-11-28",
-              "old": true
+              "text": "Tracker 05/12/2026",
+              "date": "2026-12-05",
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
@@ -1957,11 +2000,12 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           }
         ],
-        "contribution": 0.5
+        "contribution": 0.54
       },
       {
         "name": "Balance sheet",
@@ -1983,7 +2027,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -2000,7 +2045,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -2017,7 +2063,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           }
         ],
@@ -2043,7 +2090,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -2060,7 +2108,8 @@
             "fresh": {
               "text": "Q3 2026",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           },
           {
@@ -2077,7 +2126,8 @@
             "fresh": {
               "text": "Q3 2026, adjusted for later deals",
               "date": "2026-09-30",
-              "old": false
+              "old": false,
+              "flag": "over a quarter old"
             }
           }
         ],
@@ -2087,12 +2137,12 @@
         "name": "Valuation",
         "weight": 5,
         "question": "Are you overpaying for what exists today?",
-        "score": 9.4,
+        "score": 9.6,
         "metrics": [
           {
             "key": "ps",
             "label": "Price / sales (TTM)",
-            "value": 0.2806164043379946,
+            "value": 0.25476651881523354,
             "score": 10.0,
             "fmt": "x",
             "bad": 3.0,
@@ -2101,7 +2151,7 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Price 11/12/2026, sales to Q3 2026",
+              "text": "Price 14/12/2026, sales to Q3 2026",
               "date": "2026-09-30",
               "old": false
             }
@@ -2109,8 +2159,8 @@
           {
             "key": "pb",
             "label": "Price / book (pro forma)",
-            "value": 1.593161714493243,
-            "score": 8.8,
+            "value": 1.4464024826655406,
+            "score": 9.1,
             "fmt": "x",
             "bad": 6.0,
             "good": 1.0,
@@ -2118,13 +2168,13 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Price 11/12/2026, book at Q3 2026",
+              "text": "Price 14/12/2026, book at Q3 2026",
               "date": "2026-09-30",
               "old": false
             }
           }
         ],
-        "contribution": 0.47
+        "contribution": 0.48
       },
       {
         "name": "Momentum",
@@ -2135,7 +2185,7 @@
           {
             "key": "ret_1y",
             "label": "Share price, 1 year",
-            "value": -0.855,
+            "value": -0.8692907801418439,
             "score": 0.0,
             "fmt": "pct",
             "bad": -0.7,
@@ -2144,9 +2194,10 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Close 11/12/2026",
-              "date": "2026-12-11",
-              "old": false
+              "text": "Close 14/12/2026",
+              "date": "2026-12-14",
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
@@ -2161,15 +2212,16 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Close 11/12/2026",
-              "date": "2026-12-11",
-              "old": false
+              "text": "Close 14/12/2026",
+              "date": "2026-12-14",
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
             "key": "vs_ma200",
             "label": "Price vs 200-day average",
-            "value": -0.720445359461823,
+            "value": -0.7446153398465891,
             "score": 0.0,
             "fmt": "pct",
             "bad": -0.4,
@@ -2178,9 +2230,10 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Close 11/12/2026",
-              "date": "2026-12-11",
-              "old": false
+              "text": "Close 14/12/2026",
+              "date": "2026-12-14",
+              "old": false,
+              "flag": "out of date"
             }
           }
         ],
@@ -2206,7 +2259,8 @@
             "fresh": {
               "text": "Week of 10/12/2026",
               "date": "2026-12-10",
-              "old": false
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
@@ -2223,7 +2277,8 @@
             "fresh": {
               "text": "Week of 10/12/2026",
               "date": "2026-12-10",
-              "old": false
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
@@ -2240,7 +2295,8 @@
             "fresh": {
               "text": "Nov 2026",
               "date": "2026-11-01",
-              "old": false
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
@@ -2257,7 +2313,8 @@
             "fresh": {
               "text": "Nov 2026",
               "date": "2026-11-01",
-              "old": false
+              "old": false,
+              "flag": "out of date"
             }
           },
           {
@@ -2274,7 +2331,8 @@
             "fresh": {
               "text": "Nov 2026",
               "date": "2026-11-01",
-              "old": false
+              "old": false,
+              "flag": "out of date"
             }
           }
         ],
@@ -2288,9 +2346,9 @@
       "value": 0.0,
       "metric_score": 8.0,
       "pillar": "Execution",
-      "pillar_from": 3.3,
-      "pillar_to": 5.3,
-      "overall_to": 4.67,
+      "pillar_from": 3.6,
+      "pillar_to": 5.6,
+      "overall_to": 4.75,
       "overall_change": 0.29
     },
     "leverage": {
@@ -2313,14 +2371,14 @@
           "key": "coe_q4_yoy",
           "label": "Quarter-to-date homes sold YoY",
           "pillar": "Growth",
-          "value": 0.43422114608555296,
+          "value": 0.46482035928143706,
           "fmt": "pct",
-          "points": 9.1,
+          "points": 9.5,
           "bad": -0.2,
           "good": 0.5,
           "per_point": 0.05,
-          "contribution": 0.455,
-          "to_full": 0.04,
+          "contribution": 0.47500000000000003,
+          "to_full": 0.02,
           "step": 0.06999999999999999
         },
         {
@@ -2334,7 +2392,7 @@
           "good": 0.2,
           "per_point": 0.05,
           "contribution": 0.255,
-          "to_full": 0.24,
+          "to_full": 0.25,
           "step": 0.04
         },
         {
@@ -2362,7 +2420,7 @@
           "good": 0.015,
           "per_point": 0.03,
           "contribution": 0.0,
-          "to_full": 0.29,
+          "to_full": 0.3,
           "step": 0.003
         },
         {
@@ -2376,7 +2434,7 @@
           "good": 0.12,
           "per_point": 0.03,
           "contribution": 0.0,
-          "to_full": 0.29,
+          "to_full": 0.3,
           "step": 0.006999999999999999
         },
         {
@@ -2404,7 +2462,7 @@
           "good": 90.0,
           "per_point": 0.03,
           "contribution": 0.0,
-          "to_full": 0.29,
+          "to_full": 0.3,
           "step": -11.0
         },
         {
@@ -2467,7 +2525,7 @@
           "key": "contracts_vs_proj",
           "label": "Contracts, last 4 wks vs projection midpoint",
           "pillar": "Execution",
-          "value": -0.49004881712354487,
+          "value": -0.4830346930995044,
           "fmt": "pct",
           "points": 0.0,
           "bad": -0.4,
@@ -2481,14 +2539,14 @@
           "key": "clearance",
           "label": "Relative clearance vs MLS, 4-wk avg",
           "pillar": "Execution",
-          "value": 1.17,
+          "value": 1.225,
           "fmt": "x",
-          "points": 6.7,
+          "points": 8.1,
           "bad": 0.9,
           "good": 1.3,
           "per_point": 0.0375,
-          "contribution": 0.25125,
-          "to_full": 0.12,
+          "contribution": 0.30374999999999996,
+          "to_full": 0.07,
           "step": 0.04
         },
         {
@@ -2530,7 +2588,7 @@
           "good": 0.8,
           "per_point": 0.05,
           "contribution": 0.2,
-          "to_full": 0.29,
+          "to_full": 0.3,
           "step": -0.019999999999999997
         },
         {
@@ -2544,7 +2602,7 @@
           "good": 16.0,
           "per_point": 0.05,
           "contribution": 0.41,
-          "to_full": 0.08,
+          "to_full": 0.09,
           "step": 1.2
         },
         {
@@ -2593,7 +2651,7 @@
           "key": "ps",
           "label": "Price / sales (TTM)",
           "pillar": "Valuation",
-          "value": 0.2806164043379946,
+          "value": 0.25476651881523354,
           "fmt": "x",
           "points": 10.0,
           "bad": 3.0,
@@ -2607,21 +2665,21 @@
           "key": "pb",
           "label": "Price / book (pro forma)",
           "pillar": "Valuation",
-          "value": 1.593161714493243,
+          "value": 1.4464024826655406,
           "fmt": "x",
-          "points": 8.8,
+          "points": 9.1,
           "bad": 6.0,
           "good": 1.0,
           "per_point": 0.025,
-          "contribution": 0.22000000000000003,
-          "to_full": 0.03,
+          "contribution": 0.2275,
+          "to_full": 0.01,
           "step": -0.5
         },
         {
           "key": "ret_1y",
           "label": "Share price, 1 year",
           "pillar": "Momentum",
-          "value": -0.855,
+          "value": -0.8692907801418439,
           "fmt": "pct",
           "points": 0.0,
           "bad": -0.7,
@@ -2649,7 +2707,7 @@
           "key": "vs_ma200",
           "label": "Price vs 200-day average",
           "pillar": "Momentum",
-          "value": -0.720445359461823,
+          "value": -0.7446153398465891,
           "fmt": "pct",
           "points": 0.0,
           "bad": -0.4,
@@ -2712,7 +2770,7 @@
           "good": -0.03,
           "per_point": 0.01,
           "contribution": 0.091,
-          "to_full": 0.0,
+          "to_full": 0.01,
           "step": -0.009
         },
         {
@@ -2737,28 +2795,28 @@
         "ani_margin",
         "sbc_pct"
       ],
-      "top_together": 6.29,
+      "top_together": 6.37,
       "grades": [
         {
           "grade": "C",
           "at": 5.0,
-          "gap": 0.62
+          "gap": 0.55
         },
         {
           "grade": "B",
           "at": 6.5,
-          "gap": 2.12
+          "gap": 2.05
         },
         {
           "grade": "A",
           "at": 8.0,
-          "gap": 3.62
+          "gap": 3.55
         }
       ]
     },
     "stress": {
       "r": {
-        "overall": 4.34,
+        "overall": 4.41,
         "change": -0.04,
         "pillars": [
           [
@@ -2769,7 +2827,7 @@
         ]
       },
       "h": {
-        "overall": 4.19,
+        "overall": 4.26,
         "change": -0.19,
         "pillars": [
           [
@@ -2779,8 +2837,8 @@
           ],
           [
             "Valuation",
-            9.4,
-            8.9
+            9.6,
+            9.2
           ],
           [
             "Housing market",
@@ -2790,7 +2848,7 @@
         ]
       },
       "rh": {
-        "overall": 4.16,
+        "overall": 4.23,
         "change": -0.22,
         "pillars": [
           [
@@ -2800,8 +2858,8 @@
           ],
           [
             "Valuation",
-            9.4,
-            8.9
+            9.6,
+            9.2
           ],
           [
             "Housing market",
@@ -2811,24 +2869,24 @@
         ]
       },
       "c": {
-        "overall": 4.12,
-        "change": -0.26,
+        "overall": 4.21,
+        "change": -0.24,
         "pillars": [
           [
             "Growth",
-            7.2,
-            5.5
+            7.3,
+            5.7
           ]
         ]
       },
       "rc": {
-        "overall": 4.08,
-        "change": -0.3,
+        "overall": 4.17,
+        "change": -0.28,
         "pillars": [
           [
             "Growth",
-            7.2,
-            5.5
+            7.3,
+            5.7
           ],
           [
             "Housing market",
@@ -2838,13 +2896,13 @@
         ]
       },
       "hc": {
-        "overall": 3.94,
-        "change": -0.44,
+        "overall": 4.03,
+        "change": -0.42,
         "pillars": [
           [
             "Growth",
-            7.2,
-            5.5
+            7.3,
+            5.7
           ],
           [
             "Balance sheet",
@@ -2853,8 +2911,8 @@
           ],
           [
             "Valuation",
-            9.4,
-            8.9
+            9.6,
+            9.2
           ],
           [
             "Housing market",
@@ -2864,13 +2922,13 @@
         ]
       },
       "rhc": {
-        "overall": 3.9,
-        "change": -0.48,
+        "overall": 3.99,
+        "change": -0.46,
         "pillars": [
           [
             "Growth",
-            7.2,
-            5.5
+            7.3,
+            5.7
           ],
           [
             "Balance sheet",
@@ -2879,8 +2937,8 @@
           ],
           [
             "Valuation",
-            9.4,
-            8.9
+            9.6,
+            9.2
           ],
           [
             "Housing market",
@@ -3427,25 +3485,25 @@
     }
   ],
   "accountable": {
-    "as_of": "2026-11-28",
+    "as_of": "2026-12-05",
     "prev_quarter": "Q3",
     "curr_quarter": "Q4",
     "prev_quarter_end": "2026-09-30",
-    "q3_homes_sold": 2728.0,
-    "q3_homes_sold_expected": 2934.0,
+    "q3_homes_sold": 2728,
+    "q3_homes_sold_expected": 2934,
     "coe_vs_guide": -0.07021131561008864,
-    "q4_homes_sold_qtd": 1777.0,
-    "q4_qtd_date": "2026-11-25",
-    "coe_q4_yoy": 0.43422114608555296,
+    "q4_homes_sold_qtd": 1957,
+    "q4_qtd_date": "2026-12-02",
+    "coe_q4_yoy": 0.46482035928143706,
     "contracts_q2": 7014,
     "contracts_q3": 7048,
     "contracts_qoq": 0.004847447961220386,
-    "contracts_last4": 1358,
-    "contracts_last4_proj_low": 1988,
-    "contracts_last4_proj_high": 3338,
-    "contracts_vs_proj": -0.49004881712354487,
-    "weeks_below_proj_13": 8,
-    "clearance": 1.17,
+    "contracts_last4": 1356,
+    "contracts_last4_proj_low": 1949,
+    "contracts_last4_proj_high": 3297,
+    "contracts_vs_proj": -0.4830346930995044,
+    "weeks_below_proj_13": 9,
+    "clearance": 1.225,
     "weekly": [
       [
         "2025-10-04",
@@ -3873,6 +3931,13 @@
         488,
         826,
         183
+      ],
+      [
+        "2026-12-05",
+        328,
+        461,
+        793,
+        238
       ]
     ],
     "quarters": {
@@ -3918,10 +3983,6 @@
       }
     },
     "contracts_vs_proj_series": [
-      [
-        "2026-09-05",
-        0.28398058252427183
-      ],
       [
         "2026-09-12",
         0.08227848101265822
@@ -3969,6 +4030,10 @@
       [
         "2026-11-28",
         -0.49004881712354487
+      ],
+      [
+        "2026-12-05",
+        -0.4830346930995044
       ]
     ],
     "coe_yoy_series": [
@@ -4003,6 +4068,10 @@
       [
         "2026-11-25",
         0.43422114608555296
+      ],
+      [
+        "2026-12-02",
+        0.46482035928143706
       ]
     ]
   },
@@ -4027,9 +4096,8 @@
     "mortgage rate 7.23% (week of 2026-12-10)",
     "float unavailable (HTTP Error 429: Too Many Requests); short interest shown against shares outstanding",
     "short interest 228.1M shares, 4.658789 days to cover (settlement 2026-11-30)",
-    "accountable.opendoor.com unavailable (accountable page layout changed: charts not found); using snapshot",
-    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: Stooq returned a non-CSV page",
-    "price feed unavailable (all price sources failed); using last good price from 2026-12-11",
+    "accountable.opendoor.com: data as of 2026-12-05",
+    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests",
     "news: 24 Opendoor headlines from Google News",
     "news: Yahoo Finance unavailable (HTTP Error 429: Too Many Requests)"
   ],
@@ -4463,7 +4531,7 @@
     ],
     [
       "2026-12-05",
-      null,
+      328,
       461,
       793,
       238
@@ -4511,7 +4579,7 @@
     "source": "Nasdaq (FINRA short interest)"
   },
   "news": {
-    "fetched": "2026-12-15T16:01+00:00",
+    "fetched": "2026-12-15T17:44+00:00",
     "items": [
       {
         "title": "Opendoor Falls 5% Near Its Annual Low",
@@ -5603,9 +5671,9 @@
     },
     {
       "run_date": "2026-12-15",
-      "overall": "4.38",
+      "overall": "4.45",
       "rev_nowcast_yoy": "0.11694",
-      "coe_q4_yoy": "0.434221",
+      "coe_q4_yoy": "0.46482",
       "contracts_qoq": "0.004847",
       "contrib_margin": "0.033",
       "contrib_trend": "-0.025",
@@ -5616,19 +5684,19 @@
       "adj_ebitda_m": "-0.030333",
       "ani_margin": "-0.064579",
       "coe_vs_guide": "-0.070211",
-      "contracts_vs_proj": "-0.490049",
-      "clearance": "1.17",
+      "contracts_vs_proj": "-0.483035",
+      "clearance": "1.225",
       "cash_vs_notes": "1.303725",
       "home_debt_ltv": "0.920561",
       "runway_q": "13.787879",
       "share_yoy": "-0.029284",
       "sbc_pct": "0.105675",
       "dilution_live": "0.061737",
-      "ps": "0.280616",
-      "pb": "1.593162",
-      "ret_1y": "-0.855",
+      "ps": "0.254767",
+      "pb": "1.446402",
+      "ret_1y": "-0.869291",
       "range_pos": "0.0",
-      "vs_ma200": "-0.720445",
+      "vs_ma200": "-0.744615",
       "mortgage_rate": "0.0723",
       "mortgage_13w": "0.0047",
       "dom_yoy": "0.0653",
@@ -5667,18 +5735,18 @@
     }
   },
   "change": {
-    "overall": 0.0,
+    "overall": 0.07000000000000028,
     "grade_from": "D",
     "since": "2026-12-12T11:51",
     "method_changed": false,
     "pillars": {
-      "Growth": 0.0,
+      "Growth": 0.09999999999999964,
       "Unit economics": 0.0,
       "Profitability": 0.0,
-      "Execution": 0.0,
+      "Execution": 0.30000000000000027,
       "Balance sheet": 0.0,
       "Dilution": 0.0,
-      "Valuation": 0.0,
+      "Valuation": 0.1999999999999993,
       "Momentum": 0.0,
       "Housing market": 0.0
     }
@@ -6236,20 +6304,20 @@
       "method": "2"
     },
     {
-      "run_at": "2026-12-15T16:01",
-      "price_date": "2026-12-11",
-      "price": "1.015",
-      "tracker_as_of": "2026-11-28",
+      "run_at": "2026-12-15T17:44",
+      "price_date": "2026-12-14",
+      "price": "0.9215",
+      "tracker_as_of": "2026-12-05",
       "latest_quarter": "2026-09-30",
-      "overall": "4.38",
+      "overall": "4.45",
       "grade": "D",
-      "Growth": "7.2",
+      "Growth": "7.3",
       "Unit economics": "2.2",
       "Profitability": "1.9",
-      "Execution": "3.3",
+      "Execution": "3.6",
       "Balance sheet": "5.9",
       "Dilution": "6.1",
-      "Valuation": "9.4",
+      "Valuation": "9.6",
       "Momentum": "0.0",
       "Housing market": "4.4",
       "method": "2"
