@@ -33,7 +33,7 @@ for corrections and for anything the release stops giving.
 Standard library only. SEC asks for a contact User-Agent: set SEC_UA="Your Name you@email.com".
 Not investment advice: the thresholds in RULES are opinions, tune them.
 """
-import argparse, csv, datetime as dt, html, json, os, re, sys, urllib.parse, urllib.request
+import argparse, csv, datetime as dt, html, json, os, re, sys, time, urllib.parse, urllib.request
 
 TICKER, CIK = "OPEN", "0001801169"
 METHOD = "2"  # bump when metrics, thresholds or weights change, so the history marks the break
@@ -349,46 +349,85 @@ def from_edgar(ua, log):
 
 
 # ---------------------------------------------------------------- 2. accountable.opendoor.com
-def parse_accountable(page):
-    """Pull the three chart data sets out of the page's embedded Next.js payload."""
+def parse_accountable(page, known=None):
+    """Pull the chart data out of the page's embedded Next.js payload, wherever on the page it sits.
+    known: the last good copy, used to check that the contracts series found is the right one."""
     pushes = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page)
-    lines = "".join(json.loads(p) for p in pushes).split("\n")
-    nodes = {}
-    for line in lines:
+    parsed = {}
+    for line in "".join(json.loads(p) for p in pushes).split("\n"):
         key, _, body = line.partition(":")
-        if body.startswith("[") and ('"chart":[{"date"' in body or '"title":"Resale COEs"' in body
-                                     or '"title":"Relative Clearance"' in body):
+        if body[:1] in ("[", "{"):
             try:
-                nodes[key] = json.loads(body)[3]
-            except (ValueError, IndexError, TypeError):
+                parsed[key] = json.loads(body)
+            except ValueError:
                 pass
-    def resolve(obj, root):  # "$a1:props:variants:0:priorYear" style references
-        if isinstance(obj, str) and obj.startswith("$") and ":props:" in obj:
-            cur = root
-            for part in obj.split(":props:", 1)[1].split(":"):
-                cur = cur[int(part)] if isinstance(cur, list) else cur[part]
-            return cur
-        return obj
-    out = {"as_of": None}
-    m = re.search(r"Data as of ([A-Z][a-z]+ \d{1,2}, \d{4})", page)
+
+    def resolve(obj, depth=0):  # "$a1:props:variants:0:priorYear" style references; "props" is item 3 of an element
+        if depth > 5 or not (isinstance(obj, str) and re.match(r"\$[0-9a-f]+(:|$)", obj)):
+            return obj
+        key, *path = obj[1:].split(":")
+        cur = parsed.get(key)
+        try:
+            for part in path:
+                cur = resolve(cur, depth + 1)
+                cur = cur[3 if part == "props" else int(part)] if isinstance(cur, list) else cur[part]
+        except (KeyError, IndexError, TypeError, ValueError):
+            return None
+        return resolve(cur, depth + 1)
+
+    dicts, stack = [], list(parsed.values())[::-1]
+    while stack:
+        o = stack.pop()
+        if isinstance(o, dict):
+            dicts.append(o)
+            stack.extend(o.values())
+        elif isinstance(o, list):
+            stack.extend(o)
+
+    def points(v):
+        v = resolve(v)
+        return [(p["date"], p.get("value")) for p in v if isinstance(p, dict) and "date" in p] if isinstance(v, list) else []
+
+    out = {"as_of": None, "clearance": []}
+    text = re.sub(r"<!--.*?-->", "", page)
+    m = re.search(r"Data as of ([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4})", text)
     if m:
-        out["as_of"] = dt.datetime.strptime(m.group(1), "%b %d, %Y").date().isoformat()
-    for n in nodes.values():
-        if "chart" in n:
-            out["contracts"] = [(r["date"], r.get("actual"), r.get("proposedLow"), r.get("proposedHigh"), r.get("priorYear"))
-                                for r in n["chart"]]
-        elif n.get("title") == "Relative Clearance":
-            out["clearance"] = [(p["date"], p.get("value")) for v in n["variants"] for p in v["points"]]
-        elif n.get("title") == "Resale COEs":
-            out["coe"] = []
-            for v in n["variants"]:
-                cp = v.get("comparisonPoints", {})
-                out["coe"].append({"label": v["label"],
-                    "actual": [(p["date"], p.get("value")) for p in v["points"]],
-                    "expectation": [(p["date"], p.get("value")) for p in resolve(cp.get("expectation", []), {"variants": n["variants"]}) or []],
-                    "prior_year": [(p["date"], p.get("value")) for p in resolve(cp.get("priorYear", []), {"variants": n["variants"]}) or []]})
-    if "contracts" not in out or not out.get("coe"):
-        raise ValueError("accountable page layout changed: charts not found")
+        out["as_of"] = dt.datetime.strptime(" ".join(m.groups()), "%b %d %Y").date().isoformat()
+    past = {r[0]: r[1] for r in (known or {}).get("contracts", []) if r[1] is not None}
+    for n in dicts:
+        title = str(n.get("title", "")).lower()
+        for v in n.values():
+            rows = resolve(v)
+            if "contracts" in out or not (isinstance(rows, list) and rows and all(
+                    isinstance(x, dict) and "date" in x and "proposedLow" in x and "proposedHigh" in x for x in rows)):
+                continue
+            # other charts may share this shape: most weeks must match the figures already on file
+            both = [(x.get("actual"), past[x["date"]]) for x in rows if x["date"] in past and x.get("actual") is not None]
+            if past and (len(both) < 4 or sum(abs(a - b) <= 0.05 * max(b, 1) for a, b in both) < 0.7 * len(both)):
+                continue
+            out["contracts"] = [(x["date"], x.get("actual"), x["proposedLow"], x["proposedHigh"], x.get("priorYear")) for x in rows]
+        variants = resolve(n.get("variants"))
+        if not isinstance(variants, list) or not all(isinstance(v, dict) for v in variants):
+            continue
+        if "relative clearance" in title and not out["clearance"]:
+            out["clearance"] = [p for v in variants for p in points(v.get("points"))]
+        elif "resale coe" in title and not out.get("coe"):
+            coe = []
+            for v in variants:
+                cp = resolve(v.get("comparisonPoints")) or {}
+                coe.append({"label": str(v.get("label", "")), "actual": points(v.get("points")),
+                            "expectation": points(cp.get("expectation")), "prior_year": points(cp.get("priorYear"))})
+            out["coe"] = [c for c in coe if any(x is not None for _, x in c["actual"])]
+    if len(out.get("coe") or []) == 1 and known and len(known.get("coe", [])) > 1:
+        # only the current quarter is shown: keep the finished quarter from the last good copy
+        start = out["coe"][0]["actual"][0][0]
+        before = [c for c in known["coe"] if c["actual"] and c["actual"][-1][0] < start]
+        out["coe"] = before[-1:] + out["coe"]
+    missing = [k for k in ("as_of", "contracts", "clearance", "coe") if not out.get(k)]
+    if len(out.get("coe") or []) == 1:
+        missing.append("previous quarter's homes sold")
+    if missing:
+        raise ValueError("accountable page layout changed: not found: " + ", ".join(missing))
     return out
 
 
@@ -532,17 +571,39 @@ def _stooq():
     return [(l.split(",")[0], float(l.split(",")[4])) for l in txt.strip().splitlines()[1:]]
 
 
-def prices(ua=None, log=None):
+def _last_close_due(now=None):
+    """Date of the latest weekday whose US close (~21:00 UTC) has passed. Ignores US market holidays."""
+    d = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(hours=21)).date()
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d.isoformat()
+
+
+def _price_missed(px, now=None):
+    """True when no price feed answered and the saved price is older than the latest close."""
+    src = str(px.get("source", ""))
+    return (src.startswith("last good price") or src == "price snapshot") and px["date"] < _last_close_due(now)
+
+
+def prices(log=None, waits=(0, 20, 60)):
+    """Daily closes, trying every source again after a pause if none of them answers."""
+    for n, wait in enumerate(waits):
+        time.sleep(wait)
+        try:
+            return _prices_once(log)
+        except RuntimeError:
+            if n == len(waits) - 1:
+                raise
+
+
+def _prices_once(log=None):
     """Daily closes from the first source that answers: Yahoo (two hosts), Nasdaq, Stooq."""
     sources = [("Yahoo Finance", lambda: _yahoo("query1.finance.yahoo.com")),
                ("Yahoo Finance", lambda: _yahoo("query2.finance.yahoo.com")),
                ("Nasdaq", _nasdaq), ("Stooq", _stooq)]
     # One feed can lag a day (Nasdaq's history missed the 27/11/2026 close), so if the first answer is older than
     # the last weekday, ask the others too and keep the freshest.
-    last_wd = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=21)  # US close is ~21:00 UTC
-    last_wd = last_wd.date()
-    while last_wd.weekday() >= 5:
-        last_wd -= dt.timedelta(days=1)
+    last_wd = _last_close_due()
     rows, src, errors, tried = None, None, [], set()
     for name, fetch in sources:
         if name in tried:  # the second Yahoo host is only for when the first one fails
@@ -554,7 +615,7 @@ def prices(ua=None, log=None):
             tried.add(name)
             if rows is None or got[-1][0] > rows[-1][0]:
                 rows, src = got, name
-            if rows[-1][0] >= last_wd.isoformat():
+            if rows[-1][0] >= last_wd:
                 break
         except Exception as e:
             errors.append(f"{name}: {str(e)[:80]}")
@@ -1481,9 +1542,11 @@ def metrics(q, px, acc, macro=None, dil=None, housing=None, today=None):
     # how old each metric's data is; flagged when more than a quarter old
     last_qe = _quarter_end_before(today)
     def qf(qe, adjusted=False):
-        return {"text": _qlabel(qe) + (", adjusted for later deals" if adjusted else ""), "date": qe, "old": qe < last_qe} if qe else None
+        return {"text": _qlabel(qe) + (", adjusted for later deals" if adjusted else ""), "date": qe, "old": qe < last_qe,
+                "flag": "over a quarter old"} if qe else None
     def df(d, label, max_days):
-        return {"text": f"{label} {_d(d)}", "date": str(d)[:10], "old": _days(str(d)[:10], today) > max_days} if d else None
+        return {"text": f"{label} {_d(d)}", "date": str(d)[:10], "old": _days(str(d)[:10], today) > max_days,
+                "flag": "out of date"} if d else None
     fresh = {}
     for k in ("contrib_margin", "contrib_trend", "gross_margin", "aged_inventory", "days_inventory", "adj_ebitda_m",
               "ani_margin", "sbc_pct", "home_debt_ltv", "fallout"):
@@ -1500,6 +1563,8 @@ def metrics(q, px, acc, macro=None, dil=None, housing=None, today=None):
         fresh[k] = df(acc.get("as_of"), "Tracker", 14) if acc else None
     for k in ("ret_1y", "range_pos", "vs_ma200"):
         fresh[k] = df(px["date"], "Close", 5)
+        if _price_missed(px):
+            fresh[k].update(old=True, flag="not updated")
     fresh["ps"] = {"text": f"Price {_d(px['date'])}, sales to {_qlabel(last['quarter_end'])}", "date": last["quarter_end"],
                    "old": last["quarter_end"] < last_qe}
     fresh["pb"] = {"text": f"Price {_d(px['date'])}, book at {_qlabel(bs.get('quarter_end'))}" if bs.get("quarter_end") else "",
@@ -1509,7 +1574,7 @@ def metrics(q, px, acc, macro=None, dil=None, housing=None, today=None):
     if housing:
         hm = housing["month"] + "-01"
         for k in ("dom_yoy", "cuts_yoy", "list_price_yoy"):
-            fresh[k] = {"text": _month(housing["month"]), "date": hm, "old": _days(hm, today) > 95}
+            fresh[k] = {"text": _month(housing["month"]), "date": hm, "old": _days(hm, today) > 95, "flag": "out of date"}
 
     # management's targets: where the reported numbers stand and the pace of the last quarter
     targets = []
@@ -2681,7 +2746,7 @@ def _what_if_text(s):
 
 
 def _fresh_rows(res):
-    """Each source: (name, short name, data-to text, date, out of date?, how often it updates)."""
+    """Each source: (name, short name, data-to text, date, warning label or falsy, how often it updates)."""
     ex, px, acc = res["extra"], res["price"], res.get("accountable") or {}
     today = res["generated"][:10]
     last_qe = _quarter_end_before(today)
@@ -2691,16 +2756,16 @@ def _fresh_rows(res):
     mort = (ex.get("mortgage") or {}).get("date")
     hous = (ex.get("housing") or {}).get("month")
     return [
-        ("Balance sheet and cash flow (10-Q)", "Balance sheet (10-Q)", bs_q and _qlabel(bs_q), bs_q, bs_q and bs_q < last_qe, "quarterly"),
+        ("Balance sheet and cash flow (10-Q)", "Balance sheet (10-Q)", bs_q and _qlabel(bs_q), bs_q, bs_q and bs_q < last_qe and "Over a quarter old", "quarterly"),
         ("Earnings release (homes, margins, adj. figures)", "Earnings release", rel_q and _qlabel(rel_q), rel_q,
-         rel_q and rel_q < last_qe, "quarterly"),
-        ("Potential new shares (10-Q table)", "Share table (10-Q)", dq and _qlabel(dq), dq, dq and dq < last_qe, "quarterly"),
+         rel_q and rel_q < last_qe and "Over a quarter old", "quarterly"),
+        ("Potential new shares (10-Q table)", "Share table (10-Q)", dq and _qlabel(dq), dq, dq and dq < last_qe and "Over a quarter old", "quarterly"),
         ("Opendoor's tracker", "Opendoor's tracker", acc.get("as_of") and _d(acc["as_of"]), acc.get("as_of"),
-         acc.get("as_of") and _days(acc["as_of"], today) > 14, "weekly"),
-        ("Share price", "Share price", _d(px["date"]), px["date"], _days(px["date"], today) > 5, "every weekday"),
-        ("Mortgage rate", "Mortgage rate", mort and f"week of {_d(mort)}", mort, mort and _days(mort, today) > 14, "weekly"),
+         acc.get("as_of") and _days(acc["as_of"], today) > 14 and "Out of date", "weekly"),
+        ("Share price", "Share price", _d(px["date"]), px["date"], "Not updated" if _price_missed(px) else _days(px["date"], today) > 5 and "Out of date", "every weekday"),
+        ("Mortgage rate", "Mortgage rate", mort and f"week of {_d(mort)}", mort, mort and _days(mort, today) > 14 and "Out of date", "weekly"),
         ("Housing in Opendoor's markets", "Housing data", hous and _month(hous), hous and hous + "-01",
-         hous and _days(hous + "-01", today) > 95, "monthly"),
+         hous and _days(hous + "-01", today) > 95 and "Out of date", "monthly"),
     ]
 
 
@@ -2711,7 +2776,7 @@ def _fresh_card(res):
         if not asof:
             continue
         age = _days(str(date_)[:10], today)
-        badge = _badge("Over a quarter old" if old else "Current", "amber" if old else "green")
+        badge = _badge(old or "Current", "amber" if old else "green")
         body += (f'<tr><td>{html.escape(name)}</td><td data-l="Data to">{html.escape(asof)}</td>'
                  f'<td data-l="Age">{age} day{"" if age == 1 else "s"}</td><td data-l="Updates">{every}</td><td>{badge}</td></tr>')
     nxt = ""
@@ -2719,7 +2784,7 @@ def _fresh_card(res):
         nxt = (f' Next: {html.escape(NEXT_RESULTS["what"])} on {_d(NEXT_RESULTS["date"])}; the first weekday run after that '
                'picks them up.')
     return ('<div class="card" id="freshness"><div class="hd"><div><h2>How fresh the data is</h2><p class="sub">Every source, '
-            'its date, and whether it is more than a quarter old</p></div></div>'
+            'its date, and whether it is out of date</p></div></div>'
             + _more("Show every source", '<div class="bd scroll" style="padding-top:4px">'
             '<table class="fresh"><tr><th>Source</th><th>Data to</th><th>Age</th><th>Updates</th><th></th></tr>' + body +
             '</table></div>', f"{body.count('<tr>')} sources, with their dates") +
@@ -2907,7 +2972,7 @@ def _delta_block(res):
 def _status_sum(res):
     rows = [r for r in _fresh_rows(res) if r[2]]
     old = sum(1 for r in rows if r[4])
-    return (f"{old} over a quarter old, {len(rows) - old} current" if old else f"All {len(rows)} sources current")
+    return (f"{old} out of date, {len(rows) - old} current" if old else f"All {len(rows)} sources current")
 
 
 def _dashboard(res, ospark, kpi_html):
@@ -2920,7 +2985,7 @@ def _dashboard(res, ospark, kpi_html):
     for _, short, asof, _, old, _ in _fresh_rows(res):
         if asof:
             pills += (f'<li><span class="d-src">{e(short)}<small>{e(asof)}</small></span>'
-                      f'{_badge("Over a quarter old" if old else "Current", "amber" if old else "green")}</li>')
+                      f'{_badge(old or "Current", "amber" if old else "green")}</li>')
     lev = s.get("leverage") or {}
     by = {r["key"]: r for r in lev.get("rows", [])}
     tiles = ""
@@ -3765,7 +3830,7 @@ def _thresholds_card(s):
             '<th>10 points at</th><th>Points</th><th>Data</th></tr>' + body + '</table></div>',
             f"{sum(len(p['metrics']) for p in s['pillars'])} metrics in {len(s['pillars'])} pillars") +
             '<div class="ft">A metric whose data is two quarters behind the latest report stops counting; its pillar then averages '
-            'the rest. Data more than a quarter old is marked in amber.</div></div>')
+            'the rest. Data that is out of date is marked in amber.</div></div>')
 
 
 def _dilution_svg(curve, price, shares, W=760, H=230, sfx=""):
@@ -3973,7 +4038,7 @@ def write_html(res, path):
     if mort.get("rate") and mort.get("rate_52w_ago") and mort.get("rate_13w_ago"):
         v_mr = _mini([mort["rate_52w_ago"], mort["rate_13w_ago"], mort["rate"]], "1 year ago, 13 weeks ago, now",
                      ["A year ago", "13 weeks ago", "Now"], "pct")
-    kpis = [("Share price", f"${px['price']:.2f}", f"close {_d(px['date'])}", v_px),
+    kpis = [("Share price", f"${px['price']:.2f}", f"close {_d(px['date'])}" + (", not updated" if _price_missed(px) else ""), v_px),
             ("Market cap", f"${(ex['market_cap_musd'] or 0) / 1000:.2f}bn", "pro forma shares", ""),
             (f"{acc.get('prev_quarter', 'Last qtr')} homes sold", f"{q3s:,.0f}" if q3s else "n/a",
              f"vs {q3e:,.0f} expected" if q3e else "Opendoor tracker", v_hs),
@@ -4004,10 +4069,11 @@ def write_html(res, path):
             if not f_ or not f_.get("text"):
                 return ""
             gone = i.get("lag", 0) >= 2
+            flag = f_.get("flag", "over a quarter old")
             title = ("Two quarters behind the latest report, so not scored" if gone else
-                     "More than a quarter old" if f_["old"] else "Current")
+                     flag[:1].upper() + flag[1:] if f_["old"] else "Current")
             return (f'<em class="age{" old" if f_["old"] else ""}" title="{title}">{e(f_["text"])}'
-                    f'{", too old to score" if gone else (", over a quarter old" if f_["old"] else "")}</em>')
+                    f'{", too old to score" if gone else (", " + flag if f_["old"] else "")}</em>')
         def extra_bits(i):
             k = i["key"]
             if k in ser:
@@ -4837,6 +4903,7 @@ def main():
     ap.add_argument("--offline", action="store_true", help="no network: csv + accountable snapshot + price snapshot")
     ap.add_argument("--kpis", default=os.path.join(HERE, "opendoor_kpis.csv"))
     ap.add_argument("--snapshot", default=os.path.join(HERE, "accountable_snapshot.json"))
+    ap.add_argument("--edgar-cache", default=os.path.join(HERE, "edgar_cache.json"))
     ap.add_argument("--price-cache", default=os.path.join(HERE, "price_cache.json"))
     ap.add_argument("--releases-cache", default=os.path.join(HERE, "releases_cache.json"))
     ap.add_argument("--macro-cache", default=os.path.join(HERE, "macro_cache.json"))
@@ -4863,8 +4930,13 @@ def main():
         try:
             log.append("EDGAR tags used:")
             edgar = from_edgar(a.ua, log)
+            if not any("cash_musd" in v and "equity_musd" in v for v in edgar.values()):
+                edgar = {}
+                raise ValueError("no balance sheet in the SEC data")
+            with open(a.edgar_cache, "w") as fh:
+                json.dump(dict(sorted(edgar.items())), fh, indent=1)
         except Exception as e:
-            log.append(f"EDGAR unavailable ({e}); using csv only")
+            log.append(f"EDGAR unavailable ({e}); using the last saved copy")
         try:
             sub = sec_submissions(a.ua)
         except Exception as e:
@@ -4905,7 +4977,8 @@ def main():
         except Exception as e:
             log.append(f"short interest unavailable ({e}); using cached copy")
         try:
-            acc_raw = parse_accountable(get("https://accountable.opendoor.com/"))
+            known = accountable_from_snapshot(a.snapshot) if os.path.exists(a.snapshot) else None
+            acc_raw = parse_accountable(get("https://accountable.opendoor.com/"), known)
             log.append(f"accountable.opendoor.com: data as of {acc_raw['as_of']}")
         except Exception as e:
             log.append(f"accountable.opendoor.com unavailable ({e}); using snapshot")
@@ -4920,6 +4993,8 @@ def main():
                 log.append(f"price feed unavailable ({e}); using last good price from {cached['date']}")
             else:
                 log.append(f"price feed unavailable ({e}); using snapshot")
+    if not edgar and os.path.exists(a.edgar_cache):  # without it the balance sheet falls back to an older quarter
+        edgar = json.load(open(a.edgar_cache))
     news = latest_news(a.news_cache, log, offline=a.offline)
     if acc_raw is None and os.path.exists(a.snapshot):
         acc_raw = accountable_from_snapshot(a.snapshot)
