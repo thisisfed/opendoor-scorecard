@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-18T01:35",
+  "generated": "2026-12-19T01:18",
   "ticker": "OPEN",
   "price": {
-    "date": "2026-12-17",
-    "price": 1.0,
+    "date": "2026-12-18",
+    "price": 1.16,
     "high_52w": 7.29,
     "low_52w": 0.9154,
-    "return_1y": -0.8514115898959881,
-    "ma200": 3.547983,
+    "return_1y": -0.8104575163398693,
+    "ma200": 3.527883,
     "source": "Finnhub"
   },
   "method": "2",
@@ -58,7 +58,7 @@
       "per_share": {
         "shares_m": 929.213532,
         "diluted_m": 986.580844,
-        "price": 1.0,
+        "price": 1.16,
         "as_of": "2026-09-30",
         "rows": [
           {
@@ -102,10 +102,10 @@
         "2024": 5153.0,
         "2025": 4371.0
       },
-      "market_cap_musd": 929.213532,
+      "market_cap_musd": 1077.88769712,
       "ttm_revenue_musd": 3361.0,
-      "price": 1.0,
-      "price_date": "2026-12-17"
+      "price": 1.16,
+      "price_date": "2026-12-18"
     },
     "next_results": {
       "date": "2026-11-05",
@@ -312,7 +312,7 @@
           ],
           [
             "pb",
-            2.004343252804141
+            2.325038173252804
           ]
         ],
         "note": "Homes are marked 5% lower against the debt on them and against book value, and asking prices fall 5 points. Margins are left as reported: how much reaches them depends on how fast Opendoor reprices, which this page can't know."
@@ -345,7 +345,7 @@
       ],
       "items": 13
     },
-    "market_cap_musd": 929.213532,
+    "market_cap_musd": 1077.88769712,
     "ttm_revenue_musd": 3361.0,
     "shares_m": 929.213532,
     "pro_forma": {
@@ -378,7 +378,7 @@
     "dilution": {
       "quarter": "2026-09-30",
       "source": "10-Q",
-      "price": 1.0,
+      "price": 1.16,
       "shares_m": 929.213532,
       "potential_m": 398.249,
       "live_m": 57.367312,
@@ -429,6 +429,10 @@
       "curve": [
         [
           1.0,
+          0.06173749092582091
+        ],
+        [
+          1.16,
           0.06173749092582091
         ],
         [
@@ -1316,30 +1320,30 @@
         "flag": "out of date"
       },
       "ret_1y": {
-        "text": "Close 17/12/2026",
-        "date": "2026-12-17",
+        "text": "Close 18/12/2026",
+        "date": "2026-12-18",
         "old": false,
         "flag": "out of date"
       },
       "range_pos": {
-        "text": "Close 17/12/2026",
-        "date": "2026-12-17",
+        "text": "Close 18/12/2026",
+        "date": "2026-12-18",
         "old": false,
         "flag": "out of date"
       },
       "vs_ma200": {
-        "text": "Close 17/12/2026",
-        "date": "2026-12-17",
+        "text": "Close 18/12/2026",
+        "date": "2026-12-18",
         "old": false,
         "flag": "out of date"
       },
       "ps": {
-        "text": "Price 17/12/2026, sales to Q3 2026",
+        "text": "Price 18/12/2026, sales to Q3 2026",
         "date": "2026-09-30",
         "old": false
       },
       "pb": {
-        "text": "Price 17/12/2026, book at Q3 2026",
+        "text": "Price 18/12/2026, book at Q3 2026",
         "date": "2026-09-30",
         "old": false
       },
@@ -1680,11 +1684,11 @@
     "share_yoy": -0.02928397718316955,
     "sbc_pct": 0.10567514677103718,
     "dilution_live": 0.06173749092582091,
-    "ps": 0.2764693638797977,
-    "pb": 1.5696174527027027,
-    "ret_1y": -0.8514115898959881,
-    "range_pos": 0.013271420951902866,
-    "vs_ma200": -0.7181497205595404,
+    "ps": 0.3207044621005653,
+    "pb": 1.8207562451351351,
+    "ret_1y": -0.8104575163398693,
+    "range_pos": 0.03837103504533616,
+    "vs_ma200": -0.6711909096758595,
     "mortgage_rate": 0.0723,
     "mortgage_13w": 0.00470000000000001,
     "dom_yoy": 0.0653,
@@ -1693,7 +1697,7 @@
     "fallout": 0.2899123744389827
   },
   "score": {
-    "overall": 4.51,
+    "overall": 4.5,
     "grade": "D",
     "verdict": "Weak: speculative; size the position accordingly.",
     "pillars": [
@@ -2133,13 +2137,13 @@
         "name": "Valuation",
         "weight": 5,
         "question": "Are you overpaying for what exists today?",
-        "score": 9.4,
+        "score": 9.2,
         "metrics": [
           {
             "key": "ps",
             "label": "Price / sales (TTM)",
-            "value": 0.2764693638797977,
-            "score": 10.0,
+            "value": 0.3207044621005653,
+            "score": 9.9,
             "fmt": "x",
             "bad": 3.0,
             "good": 0.3,
@@ -2147,7 +2151,7 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Price 17/12/2026, sales to Q3 2026",
+              "text": "Price 18/12/2026, sales to Q3 2026",
               "date": "2026-09-30",
               "old": false
             }
@@ -2155,8 +2159,8 @@
           {
             "key": "pb",
             "label": "Price / book (pro forma)",
-            "value": 1.5696174527027027,
-            "score": 8.9,
+            "value": 1.8207562451351351,
+            "score": 8.4,
             "fmt": "x",
             "bad": 6.0,
             "good": 1.0,
@@ -2164,24 +2168,24 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Price 17/12/2026, book at Q3 2026",
+              "text": "Price 18/12/2026, book at Q3 2026",
               "date": "2026-09-30",
               "old": false
             }
           }
         ],
-        "contribution": 0.47
+        "contribution": 0.46
       },
       {
         "name": "Momentum",
         "weight": 5,
         "question": "What is the market saying?",
-        "score": 0.0,
+        "score": 0.1,
         "metrics": [
           {
             "key": "ret_1y",
             "label": "Share price, 1 year",
-            "value": -0.8514115898959881,
+            "value": -0.8104575163398693,
             "score": 0.0,
             "fmt": "pct",
             "bad": -0.7,
@@ -2190,8 +2194,8 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Close 17/12/2026",
-              "date": "2026-12-17",
+              "text": "Close 18/12/2026",
+              "date": "2026-12-18",
               "old": false,
               "flag": "out of date"
             }
@@ -2199,8 +2203,8 @@
           {
             "key": "range_pos",
             "label": "Position in 52-week range",
-            "value": 0.013271420951902866,
-            "score": 0.1,
+            "value": 0.03837103504533616,
+            "score": 0.4,
             "fmt": "share",
             "bad": 0.0,
             "good": 1.0,
@@ -2208,8 +2212,8 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Close 17/12/2026",
-              "date": "2026-12-17",
+              "text": "Close 18/12/2026",
+              "date": "2026-12-18",
               "old": false,
               "flag": "out of date"
             }
@@ -2217,7 +2221,7 @@
           {
             "key": "vs_ma200",
             "label": "Price vs 200-day average",
-            "value": -0.7181497205595404,
+            "value": -0.6711909096758595,
             "score": 0.0,
             "fmt": "pct",
             "bad": -0.4,
@@ -2226,8 +2230,8 @@
             "lag": 0,
             "note": null,
             "fresh": {
-              "text": "Close 17/12/2026",
-              "date": "2026-12-17",
+              "text": "Close 18/12/2026",
+              "date": "2026-12-18",
               "old": false,
               "flag": "out of date"
             }
@@ -2344,7 +2348,7 @@
       "pillar": "Execution",
       "pillar_from": 4.0,
       "pillar_to": 6.0,
-      "overall_to": 4.81,
+      "overall_to": 4.8,
       "overall_change": 0.3
     },
     "leverage": {
@@ -2360,7 +2364,7 @@
           "good": 0.3,
           "per_point": 0.05,
           "contribution": 0.37000000000000005,
-          "to_full": 0.13,
+          "to_full": 0.14,
           "step": 0.06999999999999999
         },
         {
@@ -2388,7 +2392,7 @@
           "good": 0.2,
           "per_point": 0.05,
           "contribution": 0.255,
-          "to_full": 0.25,
+          "to_full": 0.26,
           "step": 0.04
         },
         {
@@ -2402,7 +2406,7 @@
           "good": 0.07,
           "per_point": 0.03,
           "contribution": 0.141,
-          "to_full": 0.16,
+          "to_full": 0.17,
           "step": 0.007000000000000001
         },
         {
@@ -2472,7 +2476,7 @@
           "good": 0.02,
           "per_point": 0.05,
           "contribution": 0.0,
-          "to_full": 0.49,
+          "to_full": 0.5,
           "step": 0.022
         },
         {
@@ -2486,7 +2490,7 @@
           "good": 0.03,
           "per_point": 0.05,
           "contribution": 0.125,
-          "to_full": 0.37,
+          "to_full": 0.38,
           "step": 0.008
         },
         {
@@ -2528,7 +2532,7 @@
           "good": 0.1,
           "per_point": 0.0375,
           "contribution": 0.0,
-          "to_full": 0.37,
+          "to_full": 0.38,
           "step": 0.05
         },
         {
@@ -2556,7 +2560,7 @@
           "good": 0.1,
           "per_point": 0.0375,
           "contribution": 0.09,
-          "to_full": 0.28,
+          "to_full": 0.29,
           "step": -0.024999999999999998
         },
         {
@@ -2640,42 +2644,42 @@
           "good": 0.02,
           "per_point": 0.03333333333333333,
           "contribution": 0.2733333333333333,
-          "to_full": 0.06,
+          "to_full": 0.07,
           "step": -0.023
         },
         {
           "key": "ps",
           "label": "Price / sales (TTM)",
           "pillar": "Valuation",
-          "value": 0.2764693638797977,
+          "value": 0.3207044621005653,
           "fmt": "x",
-          "points": 10.0,
+          "points": 9.9,
           "bad": 3.0,
           "good": 0.3,
           "per_point": 0.025,
-          "contribution": 0.25,
-          "to_full": null,
+          "contribution": 0.24750000000000003,
+          "to_full": 0.0,
           "step": -0.27
         },
         {
           "key": "pb",
           "label": "Price / book (pro forma)",
           "pillar": "Valuation",
-          "value": 1.5696174527027027,
+          "value": 1.8207562451351351,
           "fmt": "x",
-          "points": 8.9,
+          "points": 8.4,
           "bad": 6.0,
           "good": 1.0,
           "per_point": 0.025,
-          "contribution": 0.22250000000000003,
-          "to_full": 0.03,
+          "contribution": 0.21000000000000002,
+          "to_full": 0.04,
           "step": -0.5
         },
         {
           "key": "ret_1y",
           "label": "Share price, 1 year",
           "pillar": "Momentum",
-          "value": -0.8514115898959881,
+          "value": -0.8104575163398693,
           "fmt": "pct",
           "points": 0.0,
           "bad": -0.7,
@@ -2689,21 +2693,21 @@
           "key": "range_pos",
           "label": "Position in 52-week range",
           "pillar": "Momentum",
-          "value": 0.013271420951902866,
+          "value": 0.03837103504533616,
           "fmt": "share",
-          "points": 0.1,
+          "points": 0.4,
           "bad": 0.0,
           "good": 1.0,
           "per_point": 0.016666666666666666,
-          "contribution": 0.0016666666666666668,
-          "to_full": 0.16,
+          "contribution": 0.006666666666666667,
+          "to_full": 0.17,
           "step": 0.1
         },
         {
           "key": "vs_ma200",
           "label": "Price vs 200-day average",
           "pillar": "Momentum",
-          "value": -0.7181497205595404,
+          "value": -0.6711909096758595,
           "fmt": "pct",
           "points": 0.0,
           "bad": -0.4,
@@ -2724,7 +2728,7 @@
           "good": 0.05,
           "per_point": 0.01,
           "contribution": 0.026000000000000002,
-          "to_full": 0.07,
+          "to_full": 0.08,
           "step": -0.003
         },
         {
@@ -2738,7 +2742,7 @@
           "good": -0.0075,
           "per_point": 0.01,
           "contribution": 0.019,
-          "to_full": 0.08,
+          "to_full": 0.09,
           "step": -0.0015
         },
         {
@@ -2752,7 +2756,7 @@
           "good": -0.1,
           "per_point": 0.01,
           "contribution": 0.059000000000000004,
-          "to_full": 0.04,
+          "to_full": 0.05,
           "step": -0.04
         },
         {
@@ -2780,7 +2784,7 @@
           "good": 0.04,
           "per_point": 0.01,
           "contribution": 0.027000000000000003,
-          "to_full": 0.07,
+          "to_full": 0.08,
           "step": 0.009
         }
       ],
@@ -2791,29 +2795,29 @@
         "ani_margin",
         "sbc_pct"
       ],
-      "top_together": 6.43,
+      "top_together": 6.42,
       "grades": [
         {
           "grade": "C",
           "at": 5.0,
-          "gap": 0.49
+          "gap": 0.5
         },
         {
           "grade": "B",
           "at": 6.5,
-          "gap": 1.99
+          "gap": 2.0
         },
         {
           "grade": "A",
           "at": 8.0,
-          "gap": 3.49
+          "gap": 3.5
         }
       ]
     },
     "stress": {
       "r": {
         "overall": 4.47,
-        "change": -0.04,
+        "change": -0.03,
         "pillars": [
           [
             "Housing market",
@@ -2823,7 +2827,7 @@
         ]
       },
       "h": {
-        "overall": 4.33,
+        "overall": 4.32,
         "change": -0.18,
         "pillars": [
           [
@@ -2833,8 +2837,8 @@
           ],
           [
             "Valuation",
-            9.4,
-            9.0
+            9.2,
+            8.6
           ],
           [
             "Housing market",
@@ -2844,7 +2848,7 @@
         ]
       },
       "rh": {
-        "overall": 4.29,
+        "overall": 4.28,
         "change": -0.22,
         "pillars": [
           [
@@ -2854,8 +2858,8 @@
           ],
           [
             "Valuation",
-            9.4,
-            9.0
+            9.2,
+            8.6
           ],
           [
             "Housing market",
@@ -2865,7 +2869,7 @@
         ]
       },
       "c": {
-        "overall": 4.27,
+        "overall": 4.26,
         "change": -0.24,
         "pillars": [
           [
@@ -2876,7 +2880,7 @@
         ]
       },
       "rc": {
-        "overall": 4.24,
+        "overall": 4.23,
         "change": -0.27,
         "pillars": [
           [
@@ -2892,7 +2896,7 @@
         ]
       },
       "hc": {
-        "overall": 4.09,
+        "overall": 4.08,
         "change": -0.42,
         "pillars": [
           [
@@ -2907,8 +2911,8 @@
           ],
           [
             "Valuation",
-            9.4,
-            9.0
+            9.2,
+            8.6
           ],
           [
             "Housing market",
@@ -2918,7 +2922,7 @@
         ]
       },
       "rhc": {
-        "overall": 4.05,
+        "overall": 4.04,
         "change": -0.46,
         "pillars": [
           [
@@ -2933,8 +2937,8 @@
           ],
           [
             "Valuation",
-            9.4,
-            9.0
+            9.2,
+            8.6
           ],
           [
             "Housing market",
@@ -4103,11 +4107,11 @@
     "mortgage rates unavailable (fred: The read operation timed out; freddie: invalid literal for int() with base 10: '\"11'); using cached copy",
     "short interest unavailable (The read operation timed out); using cached copy",
     "accountable.opendoor.com: data as of 2026-12-12",
-    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: <urlopen error timed out>",
-    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: <urlopen error timed out>",
-    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: <urlopen error timed out>",
-    "backup price check (Finnhub): 1.0 on 2026-12-17",
-    "news: 23 Opendoor headlines from Google News",
+    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: Stooq returned a non-CSV page",
+    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: Stooq returned a non-CSV page",
+    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: Stooq returned a non-CSV page",
+    "backup price check (Finnhub): 1.16 on 2026-12-18",
+    "news: 25 Opendoor headlines from Google News",
     "news: Yahoo Finance unavailable (HTTP Error 429: Too Many Requests)"
   ],
   "contracts_all": [
@@ -4588,13 +4592,41 @@
     "source": "Nasdaq (FINRA short interest)"
   },
   "news": {
-    "fetched": "2026-12-18T01:35+00:00",
+    "fetched": "2026-12-19T01:18+00:00",
     "items": [
+      {
+        "title": "Opendoor Stock Jumps 15% as CEO Buys $203,000 in Shares Near $0.88 Bottom",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPa0lQRWkzVkU0Z2xjUWxyTzN5LW1TWWVwbEF3Q0h3OHh5NE1kelJqSnl6WDNhTEZIc2hyQ242YUZvZWhYRVY2MGhDZnh2dnozZnk2WWpuelZaWjd3WnMtTmlfam1CcHNWczBocWZrMk85bmNGUTh4d2o3aUx4QnhMZ1ZQWWpjSkctVllZTFRuUDVHdFh4X29YeXdxVlFjdkZXNm5CZ1duRXk4LThtdVFXWC1B?oc=5",
+        "publisher": "FXLeaders",
+        "published": "2026-12-18T23:25+00:00",
+        "feed": "Google News"
+      },
+      {
+        "title": "Opendoor (OPEN) Stock Jumps 11.5% Today",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBwZlFnYU5OM2JWQnQ1VWgxbHpOaUh1SGRpVjI4akdaR05XRWY4WGxRWGR5YXkzUmhoZGF4UHFCSjNOVnRUeC1WVE43SEYzWXE2M3J3SlowM3J0dWlncUVnNTJ2bGZqdHlmVnQ5YjFDQmRXaVc4ZTRKZi1GUm9SSHc?oc=5",
+        "publisher": "GuruFocus",
+        "published": "2026-12-18T19:07+00:00",
+        "feed": "Google News"
+      },
+      {
+        "title": "Opendoor Rises 11% as Its Long Slide Pauses",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNRUFoelF6ckM5RXFFcHBURUs4eGRwV0VLWTkzUjNrYnBrNjBvTzZpRkoySE8ydkJvRGlFRUVJZzB3a1prdGM1VjZmV0sxYmdnb29qNmtZSjRNOFFEQTdXUUViRGJ3MW96U2dfdUdyelFvNGhsV2V0X2M5b1ltNGJQSlI2X2xDYmxB?oc=5",
+        "publisher": "Timothy Sykes",
+        "published": "2026-12-18T18:43+00:00",
+        "feed": "Google News"
+      },
       {
         "title": "Opendoor\u2019s CEO Is Buying the Stock at 88 Cents",
         "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUi05d2s1dm1Kc25LdE51c1JXa0V1V2l1Y19MZjJXZHlHeGtDYzBoWEZOMjM1Zk1sQ0I3QXhaWklyNzd6TEJVWVJnQVpnM1pIZWhiYkRQNEh2em5uc1BpeV9pNnY4ZERuTUxyQ3dqRW1jWVhSZ3hibGdlckhnTlZteExSZDI1eTc0QWROYUFSdHdIMXc?oc=5",
         "publisher": "24/7 Wall St.",
         "published": "2026-12-17T19:32+00:00",
+        "feed": "Google News"
+      },
+      {
+        "title": "Opendoor Stock (OPEN): Meme Rally to Under $1 Explained",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBSVTVqUkhmNWUxNzBzbUxkQVpkSTR5bjdjbmtUaW12TUZtRXo2alRzbmpKRFViOXY2bXdkSzVPWktEdjY5b3oyQlI5d2lsLTBRODFxS1JOLUduQjlQdnRJdFZ0STdNVDZGYmY2Um91UGhPQWVMSnc?oc=5",
+        "publisher": "Admirals",
+        "published": "2026-12-17T18:15+00:00",
         "feed": "Google News"
       },
       {
@@ -4630,34 +4662,6 @@
         "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLS1jWXdqMDJzdmpwcmxxdmdJMlRwenY1RDNYc1RTbGxqdk5TMFFkclVtS1FGUTdGZ25DVVctZmNOYWV1VnV0VTA0ZTZldF9lMENhM09zQ0ZlQ08xSUYtaW54Yk5xUkJqaXZXQ3ZOb3lDcHFCVk55ZWpoTi1jS1hKdHQtS2RNbFEzZGZTS29ERld4bUpVRkRqN3IxMDRyLTZMMzdTbkliX2dRc0N5cV9TOEZteXI?oc=5",
         "publisher": "Kalkine Media",
         "published": "2026-12-15T18:52+00:00",
-        "feed": "Google News"
-      },
-      {
-        "title": "Opendoor Falls 5% Near Its Annual Low",
-        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTEg4WVR3N21TdmhaZjFmLU5wOENMMWZtU0JYYS1VR3pNNXR6QWpiak12anBQNXJ1SzAzRkNUM0FXb0tDd1d5ODlpamVzSGJZUGNFMEdQNGd3RTVPR0I5azdtOWRJOWM0TDRDNlhqZTZGaENnYVFZek5pRmxxQ3F1LUhPcw?oc=5",
-        "publisher": "Timothy Sykes",
-        "published": "2026-12-15T14:40+00:00",
-        "feed": "Google News"
-      },
-      {
-        "title": "Graphique interactif des capital-actions OPENL| Capital-actions Opendoor Technologies Inc.",
-        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBmbDlaRTkwTGQ3Qm9OaFhNbTV1VHhEVHZhaWJvcWhMRldZWHpSNkMtUkxqQWxEYXktXy1SdFhVajRFMVd2SGE3Wlo3aXNpSTk0WFE?oc=5",
-        "publisher": "Yahoo Finance France",
-        "published": "2026-12-15T11:44+00:00",
-        "feed": "Google News"
-      },
-      {
-        "title": "Thank You, Kaz, Your Wonderful Wife, and the Entire Opendoor Team. The Best Is Yet to Come! \ud83d\ude80\ud83d\ude4f\u2764\ufe0f",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQVDljTExPWFVBdXBNaGszMU5uTWg0VV9YVEkyczFObjNIU1dVaVN6X3J4aHlQYXgzdzRkZ0t1RlpwdHY4aG03V2lxbnVFY2w5RDhzR2h5aXNiQWx1UnFLNzhTMFdsalNEMnpiX08zU3RpYS1EajlEWnF4SEFfOHNzYVRpTWdudUJEOUZvZmcxU2cyWFpuWTdJZXUtNXFRV3RTM1N2LTFGZmVJb2ttV2FKcA?oc=5",
-        "publisher": "Moomoo",
-        "published": "2026-12-15T08:00+00:00",
-        "feed": "Google News"
-      },
-      {
-        "title": "Opendoor (NASDAQ:OPEN) Nears Annual Lows Amid Rising Market Concerns",
-        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNN1dhU2JuY1ozdmlQZUZKS3NHcTlEeWdLN1BmVG1Hb0NQTWpwdEhuTkZ0Z0c5ZUFvYmJzWmFSNVAxSDNieVB5Z09aT0UwYVFYTnV6OUMzRjlocVhreldzWkJ3WF9BSk1qeEEwZk5vbzRXWDVKNGkzcS1aY2M2eGs4R0dqUzgtQ0N0RExQd2toYk43U3FfT0cyYW5DYUJlYzlqWlJTZTRXRWtsdw?oc=5",
-        "publisher": "Kalkine Media",
-        "published": "2026-12-14T20:51+00:00",
         "feed": "Google News"
       }
     ]
@@ -5817,6 +5821,41 @@
       "cuts_yoy": "-0.021652",
       "list_price_yoy": "-0.02575",
       "fallout": "0.289912"
+    },
+    {
+      "run_date": "2026-12-19",
+      "overall": "4.5",
+      "rev_nowcast_yoy": "0.11694",
+      "coe_q4_yoy": "0.483762",
+      "contracts_qoq": "0.004847",
+      "contrib_margin": "0.033",
+      "contrib_trend": "-0.025",
+      "days_inventory": "206.29878",
+      "gross_margin": "0.037182",
+      "aged_inventory": "0.18",
+      "net_margin_2q": "-0.199475",
+      "adj_ebitda_m": "-0.030333",
+      "ani_margin": "-0.064579",
+      "coe_vs_guide": "-0.070211",
+      "contracts_vs_proj": "-0.488025",
+      "clearance": "1.28",
+      "cash_vs_notes": "1.303725",
+      "home_debt_ltv": "0.920561",
+      "runway_q": "13.787879",
+      "share_yoy": "-0.029284",
+      "sbc_pct": "0.105675",
+      "dilution_live": "0.061737",
+      "ps": "0.320704",
+      "pb": "1.820756",
+      "ret_1y": "-0.810458",
+      "range_pos": "0.038371",
+      "vs_ma200": "-0.671191",
+      "mortgage_rate": "0.0723",
+      "mortgage_13w": "0.0047",
+      "dom_yoy": "0.0653",
+      "cuts_yoy": "-0.021652",
+      "list_price_yoy": "-0.02575",
+      "fallout": "0.289912"
     }
   ],
   "estimates_log": {
@@ -5851,7 +5890,7 @@
   "change": {
     "overall": -0.009999999999999787,
     "grade_from": "D",
-    "since": "2026-12-17T02:20",
+    "since": "2026-12-18T01:35",
     "method_changed": false,
     "pillars": {
       "Growth": 0.0,
@@ -5860,8 +5899,8 @@
       "Execution": 0.0,
       "Balance sheet": 0.0,
       "Dilution": 0.0,
-      "Valuation": -0.1999999999999993,
-      "Momentum": 0.0,
+      "Valuation": -0.20000000000000107,
+      "Momentum": 0.1,
       "Housing market": 0.0
     }
   },
@@ -6492,11 +6531,30 @@
       "Momentum": "0.0",
       "Housing market": "4.4",
       "method": "2"
+    },
+    {
+      "run_at": "2026-12-19T01:18",
+      "price_date": "2026-12-18",
+      "price": "1.16",
+      "tracker_as_of": "2026-12-12",
+      "latest_quarter": "2026-09-30",
+      "overall": "4.5",
+      "grade": "D",
+      "Growth": "7.4",
+      "Unit economics": "2.2",
+      "Profitability": "1.9",
+      "Execution": "4.0",
+      "Balance sheet": "5.9",
+      "Dilution": "6.1",
+      "Valuation": "9.2",
+      "Momentum": "0.1",
+      "Housing market": "4.4",
+      "method": "2"
     }
   ],
   "previous": {
-    "generated": "2026-12-17T02:20",
-    "overall": 4.52,
+    "generated": "2026-12-18T01:35",
+    "overall": 4.51,
     "method": "2",
     "points": {
       "rev_nowcast_yoy": 7.4,
@@ -6521,9 +6579,9 @@
       "sbc_pct": 0.0,
       "dilution_live": 8.2,
       "ps": 10.0,
-      "pb": 9.1,
+      "pb": 8.9,
       "ret_1y": 0.0,
-      "range_pos": 0.0,
+      "range_pos": 0.1,
       "vs_ma200": 0.0,
       "mortgage_rate": 2.6,
       "mortgage_13w": 1.9,
@@ -6553,11 +6611,11 @@
       "share_yoy": -0.02928397718316955,
       "sbc_pct": 0.10567514677103718,
       "dilution_live": 0.06173749092582091,
-      "ps": 0.2530800556955668,
-      "pb": 1.436827816204054,
-      "ret_1y": -0.858516228748068,
-      "range_pos": 0.0,
-      "vs_ma200": -0.7433973307603922,
+      "ps": 0.2764693638797977,
+      "pb": 1.5696174527027027,
+      "ret_1y": -0.8514115898959881,
+      "range_pos": 0.013271420951902866,
+      "vs_ma200": -0.7181497205595404,
       "mortgage_rate": 0.0723,
       "mortgage_13w": 0.00470000000000001,
       "dom_yoy": 0.0653,
@@ -6571,14 +6629,14 @@
       "Execution": 4.0,
       "Balance sheet": 5.9,
       "Dilution": 6.1,
-      "Valuation": 9.6,
+      "Valuation": 9.4,
       "Momentum": 0.0,
       "Housing market": 4.4
     },
     "stamps": {
       "quarter": "2026-09-30",
-      "price_date": "2026-12-16",
-      "price": 0.9154,
+      "price_date": "2026-12-17",
+      "price": 1.0,
       "tracker": "2026-12-12",
       "mortgage": "2026-12-10",
       "housing": "2026-11-01",
