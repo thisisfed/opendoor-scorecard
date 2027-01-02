@@ -1231,7 +1231,7 @@ NEWS_FEEDS = [
     ("Google News", "https://news.google.com/rss/search?q=%22Opendoor%22+when%3A14d&hl=en-US&gl=US&ceid=US%3Aen"),
     ("Yahoo Finance", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=OPEN&region=US&lang=en-US"),
 ]
-NEWS_KEEP, NEWS_SHOWN, NEWS_MAX_AGE_DAYS = 10, 5, 14
+NEWS_KEEP, NEWS_SHOWN, NEWS_MAX_AGE_DAYS = 10, 2, 14
 
 
 def _news_key(title):
@@ -3086,7 +3086,7 @@ def _dashboard(res, ospark, kpi_html):
             f'{moved}<p class="verdict">{e(s["verdict"])}</p><p class="why">{e(s["why"])}</p>{_drivers(s)}</div>'
             f'<div class="d-side"><details class="d-status" data-fold open><summary><span class="d-k">Data status</span>'
             f'<span class="d-sum">{_status_sum(res)}</span><span class="chev" aria-hidden="true"></span></summary>'
-            f'<ul class="d-pills">{pills}</ul><a class="d-more" href="#freshness">Every source and its age</a></details></div></div>'
+            f'<ul class="d-pills">{pills}</ul><a class="d-more" href="#freshness">Every source and its age</a></details>{_news_list(res)}</div></div>'
             f'<div class="kpis">{kpi_html}</div>{moves}</div>')
 
 
@@ -4063,19 +4063,19 @@ def _sh(anchor, title, desc):
 
 
 NEWS_CSS = """
-/* Named .news, not .nw: .nw already exists on this page and means white-space:nowrap, so a card called "nw" had its
-   headlines, subtitle and footer all forced onto one line and pushed off the edge of a phone. minmax(0,1fr) stays
-   as a guard, so one long unbroken headline can never widen the column either. */
-.news .bd{padding-top:6px;padding-bottom:6px}
+/* A quiet list in the score panel's right column. Named .news, not .nw: .nw already means white-space:nowrap here. */
+.news{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.news .d-k{margin:0 0 2px}
 .news ol{list-style:none;margin:0;padding:0}
-.news li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}
-.news li:first-child{border-top:0}
-.news time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px}
-.news li a{text-decoration:none;font-weight:500;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
-.news li a:hover{text-decoration:underline;text-underline-offset:3px}
-.news .src{grid-column:2;color:var(--muted);font-size:14px}
-.news details .bd{border-top:1px solid var(--line)}
-@media (max-width:600px){.news li{grid-template-columns:minmax(0,1fr)}.news .src{grid-column:1}}
+.news li{padding:6px 0;border-top:1px solid var(--line)}
+.news ol:first-of-type li:first-child{border-top:0}
+.news li a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--muted2);text-decoration:none;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.news li a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.news li small{display:block;color:var(--muted);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.news .news-n{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.news details.more.in{margin:0;border-top:1px solid var(--line)}
+.news details.more.in>summary{font-size:13px;padding:6px 0}
+@media (max-width:900px){.news li a{font-size:14px}.news li{padding:10px 0}.news{margin-top:10px}}
 """
 
 
@@ -4089,9 +4089,9 @@ def _news_when(iso):
         return iso[:10], iso
 
 
-def _news_card(res):
-    """The latest headlines, at the top of the page. Hidden entirely when there is nothing recent, rather than
-    showing an empty box or two-week-old stories under the word "latest"."""
+def _news_list(res):
+    """A few headlines under the data status, in the score panel's right column. Left out entirely when there is nothing
+    recent, rather than showing an empty box or old stories."""
     news = res.get("news") or {}
     items = news.get("items") or []
     if not items:
@@ -4100,23 +4100,15 @@ def _news_card(res):
 
     def row(it):
         day, stamp = _news_when(it["published"])
-        src = f'<span class="src">{e(it["publisher"])}</span>' if it.get("publisher") else ""
-        return (f'<li><time datetime="{e(stamp)}">{e(_d(day))}</time>'
-                f'<a href="{e(it["url"])}" target="_blank" rel="noopener noreferrer">{e(it["title"])}</a>{src}</li>')
+        pub = f' \u00b7 {e(it["publisher"])}' if it.get("publisher") else ""
+        return (f'<li><a href="{e(it["url"])}" target="_blank" rel="noopener noreferrer">{e(it["title"])}</a>'
+                f'<small><time datetime="{e(stamp)}">{e(_d(day))}</time>{pub}</small></li>')
 
     top, rest = items[:NEWS_SHOWN], items[NEWS_SHOWN:]
-    more = (_more("More headlines", '<div class="bd"><ol>' + "".join(row(i) for i in rest) + "</ol></div>",
-                  f"{len(rest)} more from the past two weeks") if rest else "")
     feeds = " and ".join(sorted({i["feed"] for i in items}))
-    when = ""
-    if news.get("fetched"):
-        day, _ = _news_when(news["fetched"])
-        when = f" Collected {e(_d(day))}."
-    return ('<div class="card news" id="news"><div class="hd"><div><h2>Latest news</h2><p class="sub">Headlines about '
-            'Opendoor from the past two weeks, newest first</p></div></div>'
-            f'<div class="bd"><ol>{"".join(row(i) for i in top)}</ol></div>{more}'
-            f'<div class="ft">From {e(feeds)}, gathered on each weekday run. Links go to the publishers. Headlines are '
-            f'shown for context only and play no part in the score.{when}</div></div>')
+    note = f'<p class="news-n">From {e(feeds)}. Not part of the score.</p>'
+    more = _more(f"{len(rest)} more", "<ol>" + "".join(row(i) for i in rest) + "</ol>" + note, inline=True) if rest else note
+    return f'<div class="news" id="news"><p class="d-k">In the news</p><ol>{"".join(row(i) for i in top)}</ol>{more}</div>'
 
 
 def write_html(res, path):
@@ -4288,7 +4280,6 @@ def write_html(res, path):
 {_how_to_read()[1]}
 </section>
 
-{_news_card(res)}
 {_dashboard(res, ospark, kpi_html)}
 {_q3_card(res)}
 
