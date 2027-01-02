@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T03:17",
+  "generated": "2027-01-02T13:52",
   "ticker": "OPEN",
   "price": {
     "date": "2026-12-31",
@@ -4129,11 +4129,11 @@
     "mortgage rate 7.25% (week of 2026-12-31)",
     "short interest unavailable (The read operation timed out); using cached copy",
     "accountable.opendoor.com: data as of 2026-12-26",
-    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: Stooq returned a non-CSV page",
-    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: Stooq returned a non-CSV page",
-    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: Stooq returned a non-CSV page",
+    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: <urlopen error timed out>",
+    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: <urlopen error timed out>",
+    "price sources that failed: Yahoo Finance: HTTP Error 429: Too Many Requests; Yahoo Finance: HTTP Error 429: Too Many Requests; Nasdaq: The read operation timed out; Stooq: <urlopen error timed out>",
     "backup price check (Finnhub): 1.14 on 2026-12-31",
-    "news: 33 Opendoor headlines from Google News",
+    "news: 34 Opendoor headlines from Google News",
     "news: Yahoo Finance unavailable (HTTP Error 429: Too Many Requests)"
   ],
   "contracts_all": [
@@ -4614,8 +4614,15 @@
     "source": "Nasdaq (FINRA short interest)"
   },
   "news": {
-    "fetched": "2027-01-02T03:17+00:00",
+    "fetched": "2027-01-02T13:52+00:00",
     "items": [
+      {
+        "title": "Opendoor vs Carvana: $10,000 From 2021 Is $780 vs $16,694",
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8xM0hnOEhTUE9CM3RLV290X29mUndsdHAwZU0tLUtaT1d4aEdiUWtBVjhTTHZGdklyenp4cFpGckxhSXI5MW5HeTgzT3dXaG5qZ3hmenNyanRsc3ZDYnZIbXUyZXg0U1QzOVBQZXdibGs?oc=5",
+        "publisher": "FourWeekMBA",
+        "published": "2027-01-02T08:55+00:00",
+        "feed": "Google News"
+      },
       {
         "title": "Opendoor Stock 2027: Jan 7, Law Limits Big Home Buyers",
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBtQXo2WkxDOGJYY25hR1NkVUhjcTRIWDVnQ0hmemZUNmN6ZkRsS0M3LXlrd3BmZkhCektoVkdFN29EWUpLOEhNSXFLS2VmYmttSW9ocjgtU19FWFRSQ0ZF?oc=5",
@@ -4659,6 +4666,13 @@
         "feed": "Google News"
       },
       {
+        "title": "Opendoor Launches Rails, the AI infrastructure for title for enterprises and developers",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUjJLZlNsemxpZll0cXg3OFVfb0paR3lDNVVIdlJ2b3N3bERVVE95TTE0RGNwaUR4Q0RSczRmT3Bab1JQWmRkdDZxQ1NhWE9WbGR2cWo5OUhKdDJLRlVqWk1nYkVBLTlOWmZ5aVJFSXEzcWdOaHI1cFV2RUNDeE5VYzd5NW53azVNVk5BdjFiQXNVcy1ubVluQXBSejh2RGIxaHZaWWZ3?oc=5",
+        "publisher": "Yahoo Finance",
+        "published": "2027-01-01T18:00+00:00",
+        "feed": "Google News"
+      },
+      {
         "title": "Opendoor Launches Rails, an AI Title and Escrow Service",
         "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOeVZyaVMxWW9WcFhpX0hzVUJqbDZ4MVVBVG5odFRBOEhHMmZKU1Y0VnJ1dlh6Mm1EZzFzVjVlRUZ6cXhtdWl6emlRTmRVaUNxTGY1aUdzcjRDREFKdHl0OEVzVEZ4WU05X2RfVS1NVGRRTzZtYURiRHpTa0NmWEhTcXdENEhlVzRzNGlQbEpqV2treDFSLXhHTVFwRXRvaUVBZ2xXVnA4VUljcG5FUC1uTmtpaVQ?oc=5",
         "publisher": "StockTitan",
@@ -4670,20 +4684,6 @@
         "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOXzAtbHBEcmYzYmRhQ2pfM3NUcWlfcWtrSTZEajRWZjZpYWpDRjdBeEZZd2I4U3dWQmYyTm1OSnlsV09mMXlqcGlvRnoxVjlhN1N0UnNEVEZYVHlKY2xFcm8zRHlZQXFpc3hnbUJKMkdsZ3l4ZGduMzlTNFVGSllZMndZTjBvaUJUcmQxM2syREQ3ams?oc=5",
         "publisher": "MLQ.ai",
         "published": "2027-01-01T16:20+00:00",
-        "feed": "Google News"
-      },
-      {
-        "title": "Opendoor (OPEN) Can Sell $300M of Stock, 28% of Its Value",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4yTkk5RGQ0V2Q5WUdKbm1jSmdnYVVyTWpaM1dnRTY3ek1kaXVfNzNmdFFHcVdGaHc2ZU5yQ3p1cTY2U0tqaEFKdGlITmcya0tGZHpBeThBamdWNVBDN2JxZ3VLRW11S05P?oc=5",
-        "publisher": "FourWeekMBA",
-        "published": "2027-01-01T11:23+00:00",
-        "feed": "Google News"
-      },
-      {
-        "title": "OPEN Stock Rises Overnight: Opendoor CEO Challenges Mark Cuban's Housing Advice Ahead Of Earnings",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNdlljOElSOUFfR21Cc1BSclNEWEN4SDdFeUtiODZ0dUpQNFJWQkRCN2ZCV0ZmOHM5Nm1VV3NQeE45Uk1QQTYyanlGMTMxc0NtVEMtdmE2d2hGQlZsNnFnOVVLTUVtSTd3RzZTY1FWdGJySzR5YlBWNF84YmpCNDNXZHA5VzRocDFDN0Fsb3VDY2xCTDRIeWJjVHJGTEdzN0VCb0hFSjhHbWFHLVNWVWtrNTFJeEFLTjM2NFloQV9YeHM3MEVoYVZyeGZFLTN1RnA0XzBZNmRoOUZVSklLZE5NWk1aLU8zQkU?oc=5",
-        "publisher": "Stocktwits",
-        "published": "2027-01-01T04:22+00:00",
         "feed": "Google News"
       }
     ]
@@ -7095,7 +7095,7 @@
       "method": "2"
     },
     {
-      "run_at": "2027-01-02T03:17",
+      "run_at": "2027-01-02T13:52",
       "price_date": "2026-12-31",
       "price": "1.14",
       "tracker_as_of": "2026-12-26",
