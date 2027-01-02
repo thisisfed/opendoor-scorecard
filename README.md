@@ -98,6 +98,10 @@ item by item), unit economics quarter by quarter (including selling and holding 
 stress tests (rates +0.5 points, home prices -5%, contracts another 20% short) that re-run the same scoring, and
 sliders to try your own pillar weights. Every metric's thresholds and data date are listed under "How the score works".
 
+**Rails tracker (not scored).** Customers named, files closed for outside agencies and revenue. Opendoor publishes no
+regular Rails figures, so these are filled in by hand in `RAILS` near the top of `opendoor_scorecard.py` (value, date,
+source; also update `checked`). What each new earnings release says about Rails appears on the card automatically.
+
 Grades: A 8+, B 6.5+, C 5+, D 3.5+, F below. The thresholds and weights are judgement calls and have not been
 back-tested against share-price returns. They live in `RULES` and `PILLARS` at the top of the script.
 

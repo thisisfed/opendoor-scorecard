@@ -120,6 +120,19 @@ GUIDANCE = [
 # columns). Newer releases are parsed automatically and take priority; these cover quarters before the parser.
 UNDER_CONTRACT_SEED = {"2024-09-30": 1006, "2024-12-31": 1705, "2025-03-31": 1051, "2025-06-30": 393,
                        "2025-09-30": 526, "2025-12-31": 710, "2026-03-31": 1939, "2026-06-30": 2310}
+# Rails: Opendoor's title and escrow service for other companies. Shown on the page, never scored. Opendoor publishes no
+# regular Rails figures, so "value" stays None until it reports one; then fill in value, date and source here.
+# What each new earnings release says about Rails is picked up automatically (see rails_sentences).
+RAILS = {"launched": "2027-01-01", "checked": "2027-01-02",
+         "source": "https://investor.opendoor.com/news-releases/news-release-details/opendoor-launches-rails-ai-infrastructure-title-enterprises-and",
+         "items": [
+             {"what": "Customers named", "why": "Shows other title companies trust a rival with their files",
+              "value": None, "none": "None named", "date": None, "source": None},
+             {"what": "Files closed for outside agencies", "why": "Shows real use, separate from Opendoor's own closings",
+              "value": None, "none": "Not reported", "date": None, "source": None},
+             {"what": "Rails revenue", "why": "Shows whether it is big enough to matter to the company",
+              "value": None, "none": "Not reported", "date": None, "source": None},
+         ]}
 NEXT_RESULTS = {"date": "2026-11-05", "what": "Q3 2026 results, after the US close",  # Opendoor press release, Oct 19, 2026
                 "quarter": "2026-09-30"}
 # Which scored metrics a quarterly report changes, and when. The earnings release (8-K) is parsed the first evening
@@ -774,6 +787,16 @@ def _page_text(page):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
 
 
+def rails_sentences(page, keep=3):
+    """Sentences in an earnings release that name Rails (capital R, so not the ordinary word), figures first."""
+    out = []
+    for t in re.split(r"(?<=[.!?])\s+(?=[A-Z\u201c\"])", _page_text(page)):
+        t = t.strip()
+        if re.search(r"\bRails\b", t) and 20 <= len(t) <= 400 and t not in out:
+            out.append(t)
+    return sorted(out, key=lambda t: not re.search(r"\d", t))[:keep]
+
+
 def parse_release(page):
     """Current-quarter figures from an earnings release: the first matching row, first number in it,
     plus the share of homes listed 120+ days, which Opendoor reports in a sentence."""
@@ -822,9 +845,12 @@ def releases_from_sec(ua, cache_path, log, keep=6, sub=None):
         if not ex:
             log.append(f"  release {acc}: no exhibit 99.1 found")
             continue
-        vals = parse_release(get(f"{folder}/{ex[0]}", ua))
+        page = get(f"{folder}/{ex[0]}", ua)
+        vals = parse_release(page)
         cache[acc] = {"filed": fdate, "quarter_end": _quarter_end_before(fdate), "file": ex[0], "values": vals,
                       "parser": RELEASE_PARSER}
+        if fdate >= RAILS["launched"]:
+            cache[acc]["rails"] = rails_sentences(page)
         log.append(f"  release {fdate} ({ex[0]}): {len(vals)} figures"
                    + (f", 120+ days {vals['aged_120_pct']:g}%" if "aged_120_pct" in vals else ", no 120+ days figure"))
     with open(cache_path, "w") as fh:
@@ -3141,6 +3167,34 @@ def _guide_value(i):
     return ("-" if a < 0 else "") + f"${abs(a):,.0f}M"
 
 
+def _rails_card(res):
+    """Rails against the three things that would show it is working. Context only: it plays no part in the score."""
+    e, rows = html.escape, ""
+    for i in RAILS["items"]:
+        got = i["value"] is not None
+        src = (f'<br><small class="dim">{e(_d(i["date"]))}, <a href="{e(i["source"])}" target="_blank" rel="noopener noreferrer">source</a></small>'
+               if got else "")
+        rows += (f'<tr><td><b>{e(i["what"])}</b><br><small class="dim">{e(i["why"])}</small></td>'
+                 f'<td>{_badge(str(i["value"]) if got else i["none"], "green" if got else "grey")}{src}</td></tr>')
+    rel = res.get("rails_release")
+    if not rel:
+        said = "<p>No earnings release has come out since the launch. The next one is read automatically.</p>"
+    elif not rel["sentences"]:
+        said = f'<p>The release filed on {e(_d(rel["filed"]))} did not mention Rails.</p>'
+    else:
+        said = (f'<p class="dim">Filed {e(_d(rel["filed"]))}, in Opendoor\'s words:</p>'
+                + "".join(f"<p>{e(t)}</p>" for t in rel["sentences"]))
+    return ('<div class="card" id="rails"><div class="hd"><div><h2>Rails tracker</h2><p class="sub">Opendoor\'s title and escrow '
+            f'service for other companies, launched {_d(RAILS["launched"])}</p></div></div><div class="bd">'
+            f'<div class="tgt"><div class="tgt-hd"><b>Is it working?</b></div><table class="guide"><tr><th>What to watch</th><th>So far</th></tr>{rows}</table></div>'
+            f'<div class="tgt"><div class="tgt-hd"><b>In the latest earnings release</b></div>{said}</div>'
+            '<div class="tgt"><div class="tgt-hd"><b>What Opendoor claims</b></div><p>Its own model has an agency\'s margin per file rising from '
+            'about 15% to about 44%. Opendoor calls the model illustrative and doesn\'t publish the full workings or the fee. There are no customer '
+            'results yet.</p></div></div>'
+            f'<div class="ft">Not part of the score. Customers, files and revenue are updated by hand when Opendoor reports them; last checked '
+            f'{_d(RAILS["checked"])}. <a href="{e(RAILS["source"])}" target="_blank" rel="noopener noreferrer">Launch release</a>.</div></div>')
+
+
 def _guidance_html(ex):
     gd, hr = ex.get("guidance") or [], ex.get("hit_rate")
     if not gd:
@@ -4260,6 +4314,7 @@ def write_html(res, path):
 {contracts_card}
 {_fallout_card(res)}
 {_targets_card(res)}
+{_rails_card(res)}
 
 {_sh("history", "Over time", "The score run by run, and Opendoor's quarterly results.")}
 {_score_chart(res)}
@@ -5081,6 +5136,11 @@ def main():
     res = {"generated": now.isoformat(timespec="minutes"), "ticker": TICKER, "price": px, "method": METHOD,
            "extra": extra, "metrics": m, "score": score(m, extra), "quarters": q, "accountable": acc, "log": log,
            "contracts_all": (acc_raw or {}).get("contracts"), "short_interest": short, "news": news}
+    if os.path.exists(a.releases_cache):
+        since = [r for r in json.load(open(a.releases_cache)).values() if r["filed"] >= RAILS["launched"]]
+        if since:
+            last = max(since, key=lambda r: r["filed"])
+            res["rails_release"] = {"filed": last["filed"], "sentences": last.get("rails") or []}
     if a.shares and a.avg_cost:
         val, cost = a.shares * px["price"], a.shares * a.avg_cost
         res["position"] = {"shares": a.shares, "avg_cost": a.avg_cost, "value": val, "pnl": val - cost,
